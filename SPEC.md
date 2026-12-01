@@ -1,20 +1,25 @@
-# Build B specification: [your partner program]
+# Build B specification: Welding
 
 Write this so someone who has never seen your Figma file could build the Display from it.
 
 ## Overview
 
-Two or three sentences: what the Display shows, what drives it, and what a visitor notices over a whole day.
+A stainless steel plate with one weld running down it. Live Madison weather changes the weld the way it would change a real one: heat colors it, wind spreads its beads, clouds dirty the plate, and humidity adds pinholes. On the ideal day the weld is perfect, and as the weather shifts through the day, the whole weld slowly changes with it.
 
-Figma project file: [view link]
+Display: Ultra HD, portrait, 2160 x 3840. Figma project file: [view link](https://www.figma.com/design/Coo7GNKrjk7q4fT5Fafqd4/d4d-build-b_Welding_Stephen-DeLeon)
 
 ## Inputs
 
 | Input | Open-Meteo variable | Unit | Range you design for | How often it updates |
 |---|---|---|---|---|
-| | | | | |
+| Temperature | `temperature_2m` | °F (`temperature_unit=fahrenheit`) | 30 to 100 | Every 15 minutes |
+| Wind speed | `wind_speed_10m` | mph (`wind_speed_unit=mph`) | 0 to 55 | Every 15 minutes |
+| Cloud cover | `cloud_cover` | % | 0 to 100 | Every 15 minutes |
+| Humidity | `relative_humidity_2m` | % | 0 to 100 | Every 15 minutes |
 
-Weather data comes from Open-Meteo. Credit line: "Weather data by Open-Meteo.com", linked to https://open-meteo.com/, shown on [the Display or the touchscreen].
+All four are for Madison. The Past screen uses the same four variables, hour by hour, for the last 7 days. When the network is down, the bundled snapshot takes over.
+
+Weather data comes from Open-Meteo. Credit line: "Weather data by Open-Meteo.com", linked to https://open-meteo.com/, shown on the Display, in the caption band at the bottom, at all times.
 
 ## Mapping table
 
@@ -22,22 +27,86 @@ One row per behavior. Every row needs a numeric range in and a numeric range out
 
 | Input | Range in | What changes | Range out | Over a whole day |
 |---|---|---|---|---|
-| Example: Wind speed | 0 to 40 mph | Angle of new lines | 0 to 35 degrees from level | Lines accumulate. Nothing fades. |
-| | | | | |
+| Temperature | 70 to 100°F | Heat-tint color of the weld | Light straw at 70 to dull black at 100, passing through bronze, rose, violet, blue, and gray in even steps. Held at dull black above 100 | The whole weld slowly changes color as the day warms or cools |
+| Temperature | 30 to 70°F | Heat-tint color of the weld | Plain silver (no tint) at 30 to light straw at 70, linear. Held at plain silver below 30 | The whole weld slowly changes color |
+| Temperature | 30 to 100°F | Heat tint spreading into the plate beside the weld | 0.4% of the frame width on each side at 30, 2% at 70, 20% at 100, linear on each side of 70. Held past both ends | The tint band widens on hot afternoons and shrinks on cold mornings |
+| Temperature | 30 to 70°F | Cold weld shape | Full cold weld at 30: bead 12% of the frame width, taller, lumpy, with a shadow on its right side. Smooth, even bead 18% wide at 70. Linear. Held below 30 | The whole weld slowly changes shape |
+| Temperature | 70 to 100°F | Hot weld shape | Bead 18% of the frame width at 70 to 25% at 100, and flatter. Shine starts fading at 86 and is almost gone at 100. A burnt crust appears at 92 and is full at 100. Held above 100 | The whole weld slowly changes shape |
+| Wind speed | 0 to 55 mph | Space between weld beads | 3% of the frame width, evenly stacked, from 0 to 5. Above 5 the beads spread apart and become unevenly spaced, reaching 9% at 55, linear. Held above 55 | More wind means larger spacing |
+| Wind speed | 5 to 55 mph | Pinholes | None at 5 or less to the full pinhole amount at 55. Slow start: a breeze adds only a few, and they pile up near 55. Held above 55 | Pinholes form across the whole weld |
+| Cloud cover | 0 to 10% | Plate shine | 15% shinier at 0 to normal at 10, linear | The plate's shine changes slightly |
+| Cloud cover | 10 to 100% | Mill scale on the plate | None at 10 to full plate coverage at 100. Slow start, faster through the middle, settles at 100 | Mill scale spreads across the plate behind the weld |
+| Cloud cover | 10 to 100% | Spatter | None at 10 to the most spatter at 100, building steadily. Droplets cluster near and on the weld | Spatter lands around the weld |
+| Cloud cover | 10 to 100% | Brushed lines and shine on the plate | Full at 10 to 35% brushed lines and 30% shine at 100, linear | The plate slowly dulls as clouds build |
+| Humidity | 0 to 100% | Pinholes | None at 0, about 14% of the full amount at 50, full amount at 100. Shares pinholes with wind, so a windy, humid day never goes past the full amount | Pinholes form across the whole weld |
+| All inputs | Any change | How fast the weld follows a change | Starts moving at once and settles within 2 seconds | The whole weld eases into each new reading. Nothing jumps |
+| Touchscreen | 0 to 180 seconds since the last touch | Who drives the weld | The visitor's settings until 180 seconds, then live weather | With nobody at the screen, the weld follows live weather |
+| Touchscreen, Past | 7 days, 24 hours each | Weather driving the weld | The recorded weather for the chosen day and hour sets all four inputs | A visitor can replay any hour of the last week |
+| Touchscreen, Presets | 4 presets | Weather driving the weld | Hot: 92°F, 4 mph, 10%, 40%. Windy: 58°F, 30 mph, 30%, 45%. Overcast: 38°F, 8 mph, 100%, 70%. Humid: 72°F, 3 mph, 40%, 95% | A visitor can jump to a saved look |
 
-Hero effect: [name the effect and add its rows above]
+Ideal day: 70°F, wind 0 to 5 mph, 10% cloud, 0% humidity. Every row above starts from this look.
+
+Hero effect: Current weather. Whenever nobody is at the touchscreen, the whole weld shows Madison's live weather. Its rows are every Temperature, Wind speed, Cloud cover, and Humidity row above, plus the first Touchscreen row.
 
 ## Tokens
 
 | Figma variable | CSS token in app.css | Value |
 |---|---|---|
-| Example: color/chalk/500 | --color-chalk-500 | |
-| | | |
+| display/ground | `--color-display-ground` | #5e5d5b |
+| display/ground-sheen | `--color-display-ground-sheen` | #7c7b79 |
+| display/ink | `--color-display-ink` | #cecdca |
+| display/accent | `--color-display-accent` | #f1cd9c |
+| display/caption | `--color-display-caption` | #f0f0ed |
+| display/credit | `--color-display-credit` | #e3e3e0 |
+| display/heat/1 | `--color-display-heat-1` | #cecdca |
+| display/heat/2 | `--color-display-heat-2` | #c59f69 |
+| display/heat/3 | `--color-display-heat-3` | #aa683b |
+| display/heat/4 | `--color-display-heat-4` | #b55d63 |
+| display/heat/5 | `--color-display-heat-5` | #a0489f |
+| display/heat/6 | `--color-display-heat-6` | #315098 |
+| stainless/600 (heat gray, past blue) | `--color-stainless-600` | #7c7b79 |
+| stainless/800 (heat dull black, past gray) | `--color-stainless-800` | #41413f |
+| stainless/300 | `--color-stainless-300` | #cecdca |
+| heat-straw/500 | `--color-heat-straw-500` | #c59f69 |
+| heat-bronze/500 | `--color-heat-bronze-500` | #c6865d |
+| heat-violet/500 | `--color-heat-violet-500` | #bf6bbd |
+| heat-blue/500 | `--color-heat-blue-500` | #7491d0 |
+| background | `--color-background` | #272625 |
+| foreground | `--color-foreground` | #f0f0ed |
+| card | `--color-card` | #41413f |
+| secondary | `--color-secondary` | #41413f |
+| input | `--color-input` | #5e5d5b |
+| muted-foreground | `--color-muted-foreground` | #e3e3e0 |
+| primary | `--color-primary` | #dcb783 |
+| primary-foreground | `--color-primary-foreground` | #272625 |
+| accent | `--color-accent` | #b4cbfc |
+| accent-foreground | `--color-accent-foreground` | #272625 |
+| ring | `--color-ring` | #b4cbfc |
+| radius-xs | `--radius-xs` | 2px |
+| radius-sm | `--radius-sm` | 6px |
+| radius-md | `--radius-md` | 8px |
+| radius-lg | `--radius-lg` | 10px |
+| radius-xl | `--radius-xl` | 14px |
+| family/sans | `--font-sans` | Barlow |
+| family/numeric | `--font-numeric` | Barlow Semi Condensed |
+
+The display tokens, `--color-stainless-600`, and `--color-stainless-800` draw the Display. The stainless and heat 500 and 300 tokens color the heat swatches on the preset cards. The rest style the touchscreen.
 
 ## Touchscreen
 
 | Screen | Control | Mapping row it drives |
 |---|---|---|
-| | | |
+| Live | "Take the controls" button | Touchscreen row (switches to Custom) |
+| Custom | Temperature slider, 30 to 100°F | Temperature rows |
+| Custom | Wind speed slider, 0 to 55 mph | Wind speed rows |
+| Custom | Cloud cover slider, 0 to 100% | Cloud cover rows |
+| Custom | Humidity slider, 0 to 100% | Humidity row |
+| Past | Day buttons, the last 7 days ending today | Touchscreen, Past row |
+| Past | Hour slider, 12 AM to 11 PM (today stops at the current hour) | Touchscreen, Past row |
+| Presets | Hot, Windy, Overcast, and Humid cards | Touchscreen, Presets row |
+| Custom, Past, Presets | "Back to live weather" button | Touchscreen row (returns to live weather) |
+| All screens | Status line with a 3:00 countdown while a visitor has the controls | Touchscreen row |
+
+Controls sit in the lower two-thirds of the screen. Touch targets are at least 64 px, with no hover states and no typing.
 
 Reference frames and screen exports are in `design/`.
