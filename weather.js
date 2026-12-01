@@ -17,7 +17,7 @@ const WEATHER_SETTINGS = {
   // Use the names from the Current Weather list at open-meteo.com/en/docs.
  
   // YO, THIS IS WHERE I NEED TO ADD MY WEATHER STUFF. DONT FORGET!!
-  variables: ["temperature_2m", "wind_speed_10m", "wind_direction_10m", "precipitation"],
+  variables: ["temperature_2m", "wind_speed_10m", "cloud_cover", "relative_humidity_2m"],
 
   // Units. Match the "Range in" column of your mapping table.
   temperature_unit: "fahrenheit",
@@ -30,7 +30,7 @@ const WEATHER_SETTINGS = {
 
   // Minutes the touchscreen's weather stays on the Display before live
   // weather comes back. Every new touch restarts the count.
-  overrideMinutes: 2,
+  overrideMinutes: 3,
 };
 
 const Weather = (() => {
