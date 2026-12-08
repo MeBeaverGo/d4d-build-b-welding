@@ -46,6 +46,8 @@ One row per behavior. Every row needs a numeric range in and a numeric range out
 
 Ideal day: 70°F, wind 0 to 5 mph, 10% cloud, 0% humidity. Every row above starts from this look.
 
+Exact math for every row is in `reference/weld-shader-reference.js`: the Figma shader fill "Weld bead — weather" (version 707a691f), which draws the reference frames in `design/`. Where a row describes a change in words, use the numbers in that file.
+
 Hero effect: Current weather. Whenever nobody is at the touchscreen, the whole weld shows Madison's live weather. Its rows are every Temperature, Wind speed, Cloud cover, and Humidity row above, plus the first Touchscreen row.
 
 ## Tokens
