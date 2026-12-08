@@ -141,6 +141,52 @@ The display tokens, `--color-stainless-600`, and `--color-stainless-800` draw th
 
 Controls sit in the lower two-thirds of the screen. Touch targets are at least 64 px, with no hover states and no typing.
 
+### Touchscreen layout
+
+From the Figma Touchscreen v3 screens and components. The page is 1920 × 1080 (landscape). All sizes in px. Colors are app.css tokens. Type is `--font-sans` (Barlow) unless marked numeric (`--font-numeric`, Barlow Semi Condensed). Screen images: `design/touchscreen-*.png`.
+
+**Every screen**
+| Part | Value |
+|---|---|
+| Page | `--color-background`, 64 margin left and right |
+| Title | "Weld Weather", top 48. Barlow SemiBold 44, `--color-foreground` |
+| Status line | Right-aligned, top 56: a 20 dot, 16 gap, then the status text, Barlow Medium 30, `--color-foreground`. The wording is the course's, from touchscreen.js ("Showing live weather", "Showing the weather you chose", and the countdown "Live weather returns in m:ss"). Dot `--color-accent` on live weather, `--color-primary` while a visitor has the controls |
+| Readings | Top 196, four columns 424 wide, 32 gap: Temperature, Wind speed, Cloud cover, Humidity. Label Barlow Medium 28, `--color-muted-foreground`; value numeric SemiBold 88, `--color-foreground`. Shows the weather driving the Display |
+| Tab bar | Top 360, full width, 96 tall, `--color-card`, `--radius-xl`, 8 padding, 8 gap. Four tabs 80 tall, `--radius-lg`: Live, Custom, Past, Presets. Selected: `--color-primary` fill, Barlow SemiBold 30, `--color-primary-foreground`. Others: no fill, Barlow Medium 30, `--color-foreground` |
+| Content area | Top 480, 560 tall. 24 gap between the main area and the right column |
+| Back to live weather | Custom, Past and Presets: right column, 260 × 560, `--color-accent`, `--radius-xl`, 24 side padding. Radio icon 48 (lucide "radio"), 20 gap, then "Back to live weather", Barlow SemiBold 34, `--color-accent-foreground`, centered |
+
+**Live**
+| Part | Value |
+|---|---|
+| Info card | 1348 × 560, `--color-card`, `--radius-xl`, 48 padding. "The piece is following live Madison weather." Barlow SemiBold 36, `--color-foreground`. Below it "Last update [time]", Barlow Regular 26, `--color-muted-foreground` |
+| What each input drives | Bottom of the card, two columns 612 wide, 28 gap: "Temperature — heat tint", "Wind speed — bead spacing", "Cloud cover — surface finish", "Humidity — porosity". Input Barlow Medium 30 `--color-foreground`; a 28 × 3 `--color-primary` dash, 14 gap each side; property Barlow Medium 30 `--color-muted-foreground`. A 2 px `--color-secondary` divider under each |
+| Take the controls | Right, 420 × 560, `--color-primary`, `--radius-xl`. "Take the controls", Barlow SemiBold 44, `--color-primary-foreground`, centered. Opens Custom |
+
+**Custom**
+| Part | Value |
+|---|---|
+| Condition cards | 2 × 2 grid, each 744 × 270, 20 gap, `--color-card`, `--radius-xl`, 36 side padding. Label Barlow SemiBold 34 `--color-foreground` (top 32); value numeric SemiBold 56 `--color-foreground`, right-aligned; slider at top 120; min and max under it, numeric Medium 24, `--color-muted-foreground` |
+| Slider | 88 tall touch area (tap to jump, then drag). Track 10 tall, `--color-input`, `--radius-sm`. Fill up to the thumb, 10 tall, `--color-primary`, `--radius-sm`. Thumb 44 circle, `--color-foreground`, 4 px `--color-ring` ring, centered on the value |
+
+**Presets**
+| Part | Value |
+|---|---|
+| Preset cards | Four cards, 362 × 560, 20 gap, `--radius-xl`, 32 padding: Hot, Windy, Overcast, Humid. Name Barlow SemiBold 40. Values from top 196, 52 apart: value numeric SemiBold 34, label Barlow Medium 24, 12 gap. Heat swatch at the bottom: 56 tall, `--radius-md`, left-to-right gradient |
+| Card colors | Default: `--color-card`, name and values `--color-foreground`, labels `--color-muted-foreground`. Selected: `--color-primary`, all text `--color-primary-foreground` |
+| Swatches | Hot: stainless-300, heat-straw-500, heat-violet-500, heat-blue-500, stainless-600. Windy: stainless-300, stainless-300, heat-straw-500. Overcast: stainless-300, stainless-300, stainless-600. Humid: stainless-300, heat-straw-500, heat-bronze-500 (the `--color-stainless-*` and `--color-heat-*` tokens) |
+| What a card does | Sets all four inputs to its values (Presets row) as one visitor change: the Display follows, the status line and 3:00 countdown start, and Back to live weather works |
+
+**Past**
+| Part | Value |
+|---|---|
+| Past card | 1508 × 560, `--color-card`, `--radius-xl`, 40 padding |
+| Day chips | Seven, 190 × 112, about 16 gap, `--radius-lg`, the last 7 days ending with "Today". Weekday Barlow Medium 26, date Barlow SemiBold 32. Default: `--color-input`, weekday `--color-muted-foreground`, date `--color-foreground`. Selected: `--color-accent`, both `--color-accent-foreground` |
+| Showing | Top 272: "[Weekday], [Mon D] at [hour]", Barlow SemiBold 40, `--color-foreground` |
+| Hour slider | Top 352, full card width, same slider as Custom. Marks under it: 12 AM, 6 AM, Noon, 6 PM, 11 PM, numeric Medium 24, `--color-muted-foreground` |
+
+Known from the design: the Live card's dividers use `--color-secondary`, the same color as the card, so they don't show (kept as designed).
+
 Reference frames and screen exports are in `design/`, all exported from Figma.
 
 Reference frames (the 20 input studies, 2x):
