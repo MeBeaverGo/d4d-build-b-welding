@@ -66,7 +66,8 @@ Barlow loads from Google Fonts (SIL Open Font License 1.1).
 
 While the Display shows live weather, it saves the live reading once an hour in the browser's
 storage on the Display computer, keeping the most recent 7 days (168 hours). Visitor settings
-from the touchscreen are never saved.
+from the touchscreen are never saved. An hour is not saved while the computer reports no network, or when its four values
+exactly match the last saved hour (a stale reading).
 
 Until live weather loads, and whenever it can't load, the Display plays saved weather: the hour
 that matches the current weekday and hour. It uses the most recent saved week. Any hour missing
@@ -185,9 +186,9 @@ From the Figma Touchscreen v3 screens and components. The page is 1920 × 1080 (
 | Showing | Top 272: "[Weekday], [Mon D] at [hour]", Barlow SemiBold 40, `--color-foreground` |
 | Hour slider | Top 352, full card width, same slider as Custom. Marks under it: 12 AM, 6 AM, Noon, 6 PM, 11 PM, numeric Medium 24, `--color-muted-foreground` |
 | Past data | Hourly temperature_2m, wind_speed_10m, cloud_cover and relative_humidity_2m for the last 7 days (6 past days plus today), fetched by the touchscreen page from Open-Meteo for the same place and units as weather.js (°F, mph), in Madison time (America/Chicago). Fetched when the page opens and again every hour |
-| Past offline | If Open-Meteo can't be reached, use the hours the Display saved (see "When live weather can't load"). A day with no saved hours is shown greyed out and can't be picked |
+| Past offline | If Open-Meteo can't be reached, use the hours the Display saved (see "When live weather can't load"). A day with no saved hours is shown at half opacity and can't be picked. On a saved day with missing hours, the hour slider snaps to the nearest saved hour. If today has nothing saved, the latest day with saved hours is selected |
 | When opened | Today and the current hour are selected, but nothing changes on the Display until the visitor taps a day or moves the hour slider. Today's slider stops at the current hour |
-| What a choice does | Sets all four inputs to the recorded weather for that day and hour (Touchscreen, Past row) as one visitor change: the Display follows, the status line and 3:00 countdown start, and Back to live weather works |
+| What a choice does | Sets all four inputs to the recorded weather for that day and hour (Touchscreen, Past row) as one visitor change: the Display follows, the status line and 3:00 countdown start, and Back to live weather works. Choosing a past hour clears a highlighted preset |
 
 Known from the design: the Live card's dividers use `--color-secondary`, the same color as the card, so they don't show (kept as designed).
 
