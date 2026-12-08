@@ -19,7 +19,7 @@ Display: Ultra HD, portrait, 2160 x 3840. Figma project file: [view link](https:
 
 All four are for Madison. The Past screen uses the same four variables, hour by hour, for the last 7 days. When the network is down, the bundled snapshot takes over.
 
-Weather data comes from Open-Meteo. Credit line: "Weather data by Open-Meteo.com", linked to https://open-meteo.com/, shown on the Display, in the caption band at the bottom, at all times.
+Weather data comes from Open-Meteo. Credit line: "Weather data by Open-Meteo.com · CC BY 4.0", linked to https://open-meteo.com/, shown on the Display, in the caption band at the bottom, at all times.
 
 ## Mapping table
 
@@ -49,6 +49,18 @@ Ideal day: 70°F, wind 0 to 5 mph, 10% cloud, 0% humidity. Every row above start
 Exact math for every row is in `reference/weld-shader-reference.js`: the Figma shader fill "Weld bead — weather" (version 707a691f), which draws the reference frames in `design/`. Where a row describes a change in words, use the numbers in that file.
 
 Hero effect: Current weather. Whenever nobody is at the touchscreen, the whole weld shows Madison's live weather. Its rows are every Temperature, Wind speed, Cloud cover, and Humidity row above, plus the first Touchscreen row.
+
+## Caption band
+
+A band across the bottom of the Display, over the artwork, at all times. Sizes are for the 2160 × 3840 Display (Figma Weld artwork component × 6.585).
+
+| Part | Value |
+|---|---|
+| Band | Full width, 421 px tall, bottom edge. `--color-background` at 70% opacity |
+| Readings line | The four values driving the weld, e.g. "70°F · Wind 3 mph · Cloud 10% · Humidity 0%". Barlow Medium, 86 px, `--color-display-caption`. 105 px from the left, 79 px from the band top |
+| Credit line | "Weather data by Open-Meteo.com · CC BY 4.0", linked to https://open-meteo.com/. Barlow Regular, 66 px, `--color-display-credit`. 105 px from the left, 237 px from the band top |
+
+Barlow loads from Google Fonts (SIL Open Font License 1.1).
 
 ## Tokens
 
