@@ -300,16 +300,13 @@ function setup() {
 }
 
 function draw() {
-  // Temperature, wind and humidity follow the weather (all their Mapping rows).
-  const temperature = Weather.get('temperature_2m', IDEAL_DAY.t);
-  const wind = Weather.get('wind_speed_10m', IDEAL_DAY.w);
-  const humidity = Weather.get('relative_humidity_2m', IDEAL_DAY.h);
-  const cloud = Weather.get('cloud_cover', IDEAL_DAY.c);
-  // Cloud 0–10%, plate shine: held at 10 above that, until the other 10–100% rows.
-  const visuals = deriveVisuals({ t: temperature, w: wind, c: Math.min(cloud, 10), h: humidity });
-  // Cloud 10–100%, mill scale on the plate and spatter.
-  const { scaleAmt, spatAmt } = deriveVisuals({ ...IDEAL_DAY, c: cloud });
-  Object.assign(visuals, { scaleAmt, spatAmt });
+  // Live (or touchscreen) weather, with the Ideal day until the first reading arrives.
+  const visuals = deriveVisuals({
+    t: Weather.get('temperature_2m', IDEAL_DAY.t),
+    w: Weather.get('wind_speed_10m', IDEAL_DAY.w),
+    c: Weather.get('cloud_cover', IDEAL_DAY.c),
+    h: Weather.get('relative_humidity_2m', IDEAL_DAY.h),
+  });
 
   const dt = deltaTime / 1000;
   const still = reducedMotion.matches;
