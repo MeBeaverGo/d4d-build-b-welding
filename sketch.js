@@ -300,19 +300,10 @@ function setup() {
 }
 
 function draw() {
-  const visuals = deriveVisuals(IDEAL_DAY);
-
-  // Mapping rows: Temperature, heat-tint color (30–70°F, 70–100°F) and tint spreading into the plate.
-  // Only these values follow the weather; deriveVisuals() holds below 30 and above 100.
+  // Temperature follows the weather (all its Mapping rows); deriveVisuals() holds below 30 and above 100.
+  // Wind, cloud and humidity stay on the Ideal day.
   const temperature = Weather.get('temperature_2m', IDEAL_DAY.t);
-  const { heatPos, tint, heatS, swirl, haloW, haloS } = deriveVisuals({ ...IDEAL_DAY, t: temperature });
-  Object.assign(visuals, { heatPos, tint, heatS, swirl, haloW, haloS });
-
-  // Mapping row: Temperature 30–70°F, cold weld shape.
-  // Held at 70 above that, because the hot weld shape is its own row.
-  const { cold, beadW, domeH, toeExp, rough, beadSheen, toeDark } =
-    deriveVisuals({ ...IDEAL_DAY, t: Math.min(temperature, 70) });
-  Object.assign(visuals, { cold, beadW, domeH, toeExp, rough, beadSheen, toeDark });
+  const visuals = deriveVisuals({ ...IDEAL_DAY, t: temperature });
 
   const dt = deltaTime / 1000;
   const still = reducedMotion.matches;
