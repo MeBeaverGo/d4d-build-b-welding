@@ -17,7 +17,7 @@ Display: Ultra HD, portrait, 2160 x 3840. Figma project file: [view link](https:
 | Cloud cover | `cloud_cover` | % | 0 to 100 | Every 15 minutes |
 | Humidity | `relative_humidity_2m` | % | 0 to 100 | Every 15 minutes |
 
-All four are for Madison. The Past screen uses the same four variables, hour by hour, for the last 7 days. When the network is down, the bundled snapshot takes over.
+All four are for Madison. The Past screen uses the same four variables, hour by hour, for the last 7 days. When live weather can't load, saved weather takes over (see "When live weather can't load").
 
 Weather data comes from Open-Meteo. Credit line: "Weather data by Open-Meteo.com · CC BY 4.0", linked to https://open-meteo.com/, shown on the Display, in the caption band at the bottom, at all times.
 
@@ -61,6 +61,24 @@ A band across the bottom of the Display, over the artwork, at all times. Sizes a
 | Credit line | "Weather data by Open-Meteo.com · CC BY 4.0", linked to https://open-meteo.com/. Barlow Regular, 66 px, `--color-display-credit`. 105 px from the left, 237 px from the band top |
 
 Barlow loads from Google Fonts (SIL Open Font License 1.1).
+
+## When live weather can't load
+
+While the Display shows live weather, it saves the live reading once an hour in the browser's
+storage on the Display computer, keeping the most recent 7 days (168 hours). Visitor settings
+from the touchscreen are never saved.
+
+Until live weather loads, and whenever it can't load, the Display plays saved weather: the hour
+that matches the current weekday and hour. It uses the most recent saved week. Any hour missing
+from it uses the nearest saved hour. If fewer than 24 hours are saved, it uses the bundled week
+in `data/weather-snapshot.json` (hourly Madison weather, Oct 4–10, 2026) instead.
+A visitor's touchscreen settings still take over as usual.
+
+When the Display switches to saved weather, a small label appears before the readings in the
+caption band: "Saved weather · [first day]–[last day]" of the week in use (for example
+"Saved weather · Dec 1–7" or "Saved weather · Oct 4–10"). It fades in over 1 second, stays
+5 seconds, then fades out over 1 second. Same type and color as the readings line.
+No other change on screen.
 
 ## Tokens
 
