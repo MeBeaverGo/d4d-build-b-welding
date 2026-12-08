@@ -300,15 +300,11 @@ function setup() {
 }
 
 function draw() {
-  // Temperature follows the weather (all its Mapping rows); deriveVisuals() holds below 30 and above 100.
-  // Wind, cloud and humidity stay on the Ideal day, except as noted below.
+  // Temperature and wind follow the weather (all their Mapping rows).
+  // Cloud and humidity stay on the Ideal day.
   const temperature = Weather.get('temperature_2m', IDEAL_DAY.t);
-  const visuals = deriveVisuals({ ...IDEAL_DAY, t: temperature });
-
-  // Mapping row: Wind speed 0–55 mph, space between beads. Wind pinholes are their own row.
   const wind = Weather.get('wind_speed_10m', IDEAL_DAY.w);
-  const { spacing, arc, jitter, travel: travelSpeed } = deriveVisuals({ ...IDEAL_DAY, w: wind });
-  Object.assign(visuals, { spacing, arc, jitter, travel: travelSpeed });
+  const visuals = deriveVisuals({ ...IDEAL_DAY, t: temperature, w: wind });
 
   const dt = deltaTime / 1000;
   const still = reducedMotion.matches;
