@@ -82,3 +82,18 @@
 #caption-credit {
   font-size: calc(var(--spacing) * 66);
 }
+
+/*
+  Type sizes from SPEC.md in px, for the ones Tailwind has no class for:
+  text-px-44 is 44 px. Line height is the font's own ("Auto" in Figma).
+*/
+@utility text-px-* {
+  font-size: calc(--value(integer) * 1px);
+  line-height: normal;
+}
+
+/* The status text and the countdown share one line. */
+#weather-countdown:not(:empty)::before {
+  content: " · ";
+  white-space: pre;
+}

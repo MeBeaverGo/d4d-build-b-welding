@@ -4,30 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Build B Touchscreen</title>
+  <!-- Barlow and Barlow Semi Condensed, SIL Open Font License 1.1 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap">
   <link rel="stylesheet" href="output.css">
 </head>
-<body>
-  <!--
-    The touchscreen page. It is landscape and sits beside the Display.
-    Style it with your own tokens from app.css.
-    Every control needs a visible label, and every touch target needs to be
-    at least 24 by 24 CSS pixels. A public touchscreen should go well past that.
-  -->
-  <main id="touchscreen">
-    <h1>Welding</h1>
+<body class="overflow-hidden bg-background">
+  <!-- 1920 x 1080 (SPEC.md, "Touchscreen layout"). touchscreen-ui.js scales it to fit the window. -->
+  <main id="touchscreen" class="absolute top-1/2 left-1/2 h-270 w-480 -translate-x-1/2 -translate-y-1/2 bg-background font-sans text-foreground select-none">
+    <h1 class="absolute top-12 left-16 text-px-44 font-semibold">Weld Weather</h1>
 
-    <section aria-labelledby="weather-heading">
-      <h2 id="weather-heading">Try different weather</h2>
+    <!-- Status line. The wording comes from touchscreen.js. -->
+    <div class="absolute top-14 right-16 flex items-center gap-4 text-px-30 font-medium">
+      <span id="status-dot" class="size-5 rounded-full bg-accent" aria-hidden="true"></span>
+      <div class="flex">
+        <!-- role="status" announces changes between live and chosen weather. -->
+        <p id="weather-status" role="status">Waiting for the Display</p>
+        <p id="weather-countdown"></p>
+      </div>
+    </div>
 
-      <!-- role="status" announces changes between live and chosen weather. -->
-      <p id="weather-status" role="status">Waiting for the Display</p>
-      <p id="weather-countdown"></p>
+    <!-- The weather driving the Display -->
+    <dl class="absolute top-49 left-16 flex gap-8">
+      <div class="w-106">
+        <dt class="text-px-28 font-medium text-muted-foreground">Temperature</dt>
+        <dd class="font-numeric text-px-88 leading-none font-semibold" data-reading="temperature_2m" data-suffix="°F"></dd>
+      </div>
+      <div class="w-106">
+        <dt class="text-px-28 font-medium text-muted-foreground">Wind speed</dt>
+        <dd class="font-numeric text-px-88 leading-none font-semibold" data-reading="wind_speed_10m" data-suffix=" mph"></dd>
+      </div>
+      <div class="w-106">
+        <dt class="text-px-28 font-medium text-muted-foreground">Cloud cover</dt>
+        <dd class="font-numeric text-px-88 leading-none font-semibold" data-reading="cloud_cover" data-suffix="%"></dd>
+      </div>
+      <div class="w-106">
+        <dt class="text-px-28 font-medium text-muted-foreground">Humidity</dt>
+        <dd class="font-numeric text-px-88 leading-none font-semibold" data-reading="relative_humidity_2m" data-suffix="%"></dd>
+      </div>
+    </dl>
 
+    <!-- Tab bar -->
+    <nav aria-label="Screens" class="absolute inset-x-16 top-90 flex h-24 gap-2 rounded-xl bg-card p-2 text-px-30 font-medium">
+      <button type="button" data-tab="live" aria-pressed="true" class="h-20 flex-1 rounded-lg aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">Live</button>
+      <button type="button" data-tab="custom" aria-pressed="false" class="h-20 flex-1 rounded-lg aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">Custom</button>
+      <button type="button" data-tab="past" aria-pressed="false" class="h-20 flex-1 rounded-lg aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">Past</button>
+      <button type="button" data-tab="presets" aria-pressed="false" class="h-20 flex-1 rounded-lg aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">Presets</button>
+    </nav>
+
+    <!-- Content area: one screen at a time -->
+    <section data-screen="live" aria-label="Live" class="absolute inset-x-16 top-120 flex h-140 gap-6">
+      <div class="flex w-337 flex-col justify-between rounded-xl bg-card p-12">
+        <div class="flex flex-col gap-3">
+          <p class="text-px-36 font-semibold">The piece is following live Madison weather.</p>
+          <p id="last-update" class="text-px-26 font-normal text-muted-foreground"></p>
+        </div>
+
+        <!-- What each input drives -->
+        <ul class="grid w-313 grid-cols-2 gap-x-7 gap-y-5 text-px-30 font-medium">
+          <li class="flex w-153 items-center gap-3.5 border-b-2 border-secondary pb-3.5">Temperature <span class="h-0.75 w-7 bg-primary" aria-hidden="true"></span> <span class="text-muted-foreground">heat tint</span></li>
+          <li class="flex w-153 items-center gap-3.5 border-b-2 border-secondary pb-3.5">Wind speed <span class="h-0.75 w-7 bg-primary" aria-hidden="true"></span> <span class="text-muted-foreground">bead spacing</span></li>
+          <li class="flex w-153 items-center gap-3.5 border-b-2 border-secondary pb-3.5">Cloud cover <span class="h-0.75 w-7 bg-primary" aria-hidden="true"></span> <span class="text-muted-foreground">surface finish</span></li>
+          <li class="flex w-153 items-center gap-3.5 border-b-2 border-secondary pb-3.5">Humidity <span class="h-0.75 w-7 bg-primary" aria-hidden="true"></span> <span class="text-muted-foreground">porosity</span></li>
+        </ul>
+      </div>
+
+      <button type="button" data-open="custom" class="w-105 rounded-xl bg-primary text-px-44 font-semibold text-primary-foreground">Take the controls</button>
+    </section>
+
+    <section data-screen="custom" aria-label="Custom" class="absolute inset-x-16 top-120 h-140" hidden>
       <!--
-        One slider per weather input you want visitors to change.
         data-variable is the Open-Meteo name from weather.js.
-        min and max come from the "Range in" column of your mapping table.
-        Add or remove sliders to match your SPEC.md.
+        min and max come from the "Range in" column of the mapping table.
       -->
       <div>
         <label for="wind">Wind speed</label>
@@ -56,22 +105,13 @@
       <button type="button" id="back-to-live">Back to live weather</button>
     </section>
 
-    <!--
-      Your second control. Replace this example.
-      Buttons in the same data-control group act as a set: the one tapped
-      is marked pressed. Your sketch.js listens for the control name.
-    -->
-    <section aria-labelledby="control-heading">
-      <h2 id="control-heading">[Your control]</h2>
-      <button type="button" data-control="example" data-value="first" aria-pressed="true">[First option]</button>
-      <button type="button" data-control="example" data-value="second" aria-pressed="false">[Second option]</button>
-    </section>
+    <section data-screen="past" aria-label="Past" class="absolute inset-x-16 top-120 h-140" hidden></section>
 
-    <!-- If your Open-Meteo credit goes on the touchscreen, keep this line. If it goes on the Display, delete it. -->
-    <p><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></p>
+    <section data-screen="presets" aria-label="Presets" class="absolute inset-x-16 top-120 h-140" hidden></section>
   </main>
 
   <script src="channel.js"></script>
   <script src="touchscreen.js"></script>
+  <script src="touchscreen-ui.js"></script>
 </body>
 </html>
