@@ -139,3 +139,20 @@
     background: var(--color-foreground);
   }
 }
+
+/* Preset heat swatches (SPEC.md, "Swatches"), left to right. */
+@utility swatch-hot {
+  background-image: linear-gradient(to right, var(--color-stainless-300), var(--color-heat-straw-500), var(--color-heat-violet-500), var(--color-heat-blue-500), var(--color-stainless-600));
+}
+
+@utility swatch-windy {
+  background-image: linear-gradient(to right, var(--color-stainless-300), var(--color-stainless-300), var(--color-heat-straw-500));
+}
+
+@utility swatch-overcast {
+  background-image: linear-gradient(to right, var(--color-stainless-300), var(--color-stainless-300), var(--color-stainless-600));
+}
+
+@utility swatch-humid {
+  background-image: linear-gradient(to right, var(--color-stainless-300), var(--color-heat-straw-500), var(--color-heat-bronze-500));
+}

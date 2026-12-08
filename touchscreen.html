@@ -121,7 +121,52 @@
 
     <section data-screen="past" aria-label="Past" class="absolute top-120 left-16 h-140 w-377" hidden></section>
 
-    <section data-screen="presets" aria-label="Presets" class="absolute top-120 left-16 h-140 w-377" hidden></section>
+    <!-- Values from the "Touchscreen, Presets" row of the mapping table. -->
+    <section data-screen="presets" aria-label="Presets" class="absolute top-120 left-16 flex h-140 w-377 gap-5" hidden>
+      <button type="button" data-control="preset" data-value="hot" aria-pressed="false" class="group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+        <span class="absolute top-8 left-8 text-px-40 font-semibold">Hot</span>
+        <span class="absolute top-49 left-8 block">
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">92°F</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Temperature</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">4 mph</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Wind</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">10%</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Cloud</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">40%</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Humidity</span></span>
+        </span>
+        <span class="swatch-hot absolute inset-x-8 bottom-8 h-14 rounded-md" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" data-control="preset" data-value="windy" aria-pressed="false" class="group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+        <span class="absolute top-8 left-8 text-px-40 font-semibold">Windy</span>
+        <span class="absolute top-49 left-8 block">
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">58°F</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Temperature</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">30 mph</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Wind</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">30%</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Cloud</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">45%</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Humidity</span></span>
+        </span>
+        <span class="swatch-windy absolute inset-x-8 bottom-8 h-14 rounded-md" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" data-control="preset" data-value="overcast" aria-pressed="false" class="group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+        <span class="absolute top-8 left-8 text-px-40 font-semibold">Overcast</span>
+        <span class="absolute top-49 left-8 block">
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">38°F</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Temperature</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">8 mph</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Wind</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">100%</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Cloud</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">70%</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Humidity</span></span>
+        </span>
+        <span class="swatch-overcast absolute inset-x-8 bottom-8 h-14 rounded-md" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" data-control="preset" data-value="humid" aria-pressed="false" class="group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+        <span class="absolute top-8 left-8 text-px-40 font-semibold">Humid</span>
+        <span class="absolute top-49 left-8 block">
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">72°F</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Temperature</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">3 mph</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Wind</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">40%</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Cloud</span></span>
+          <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">95%</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Humidity</span></span>
+        </span>
+        <span class="swatch-humid absolute inset-x-8 bottom-8 h-14 rounded-md" aria-hidden="true"></span>
+      </button>
+    </section>
 
     <!-- Right column on Custom, Past and Presets. Icon: lucide "radio" (ISC License). -->
     <button type="button" id="back-to-live" class="absolute top-120 right-16 flex h-140 w-65 flex-col items-center justify-center gap-5 rounded-xl bg-accent px-6 text-center text-px-34 font-semibold text-accent-foreground" hidden>

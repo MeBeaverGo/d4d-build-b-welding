@@ -2,6 +2,14 @@
 // status dot color, slider display and preview scaling. touchscreen.js does the sending.
 
 (() => {
+  // The "Touchscreen, Presets" row of the mapping table in SPEC.md.
+  const PRESETS = {
+    hot: { temperature_2m: 92, wind_speed_10m: 4, cloud_cover: 10, relative_humidity_2m: 40 },
+    windy: { temperature_2m: 58, wind_speed_10m: 30, cloud_cover: 30, relative_humidity_2m: 45 },
+    overcast: { temperature_2m: 38, wind_speed_10m: 8, cloud_cover: 100, relative_humidity_2m: 70 },
+    humid: { temperature_2m: 72, wind_speed_10m: 3, cloud_cover: 40, relative_humidity_2m: 95 },
+  };
+
   const page = document.getElementById("touchscreen");
   const tabs = document.querySelectorAll("button[data-tab]");
   const screens = document.querySelectorAll("[data-screen]");
@@ -10,6 +18,7 @@
   const dot = document.getElementById("status-dot");
   const backToLive = document.getElementById("back-to-live");
   const sliders = document.querySelectorAll("input[data-variable]");
+  const presets = document.querySelectorAll('button[data-control="preset"]');
 
   // Preview only: fit the 1920 x 1080 page in the window, keeping its proportions.
   function fit() {
@@ -72,6 +81,22 @@
     drawSlider(input, input.value);
   });
 
+  // A preset card sets all four inputs as one visitor change.
+  // touchscreen.js marks the tapped card as pressed.
+  presets.forEach((card) => {
+    card.addEventListener("click", () => {
+      const values = PRESETS[card.dataset.value];
+      Channel.send("weather-override", { values });
+      inUse = { ...inUse, ...values };
+      showSliders();
+    });
+  });
+
+  function clearPreset() {
+    presets.forEach((card) => card.setAttribute("aria-pressed", "false"));
+  }
+  sliders.forEach((input) => input.addEventListener("input", clearPreset));
+
   // The Display says what it is using, saved weather included. That wins over
   // weather-state, which carries only live and visitor values.
   let heardDisplayWeather = false;
@@ -91,6 +116,7 @@
     lastUpdate.textContent = msg.updatedAt ? `Last update ${madisonTime(msg.updatedAt)}` : "";
 
     const visitor = msg.mode === "override";
+    if (!visitor) clearPreset(); // the Display is back on its own weather
     dot.classList.toggle("bg-primary", visitor);
     dot.classList.toggle("bg-accent", !visitor);
   });
