@@ -290,6 +290,7 @@ let reducedMotion;
 let travel = 0;
 let drift = 0;
 const cur = { ...IDEAL_DAY }; // the weather as drawn; eases toward the readings
+let captionReadings;
 
 function setup() {
   createCanvas(DISPLAY_W, DISPLAY_H, WEBGL).parent('display');
@@ -299,6 +300,13 @@ function setup() {
   heatRamp = HEAT_RAMP_TOKENS.flatMap((name) => hexToLinear(token(name)));
   steelColors = Object.entries(STEEL_TOKENS).map(([uniform, name]) => [uniform, hexToLinear(token(name))]);
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  captionReadings = document.getElementById('caption-readings');
+}
+
+// The caption band's readings line: the values driving the weld, rounded.
+function showReadings({ t, w, c, h }) {
+  const text = `${Math.round(t)}°F · Wind ${Math.round(w)} mph · Cloud ${Math.round(c)}% · Humidity ${Math.round(h)}%`;
+  if (captionReadings.textContent !== text) captionReadings.textContent = text;
 }
 
 function draw() {
@@ -311,6 +319,8 @@ function draw() {
     c: Weather.get('cloud_cover', IDEAL_DAY.c),
     h: Weather.get('relative_humidity_2m', IDEAL_DAY.h),
   };
+  showReadings(target);
+
   // Mapping row: every change starts at once and settles within 2 seconds.
   const k = 1 - Math.exp((-dt * 4) / GLIDE_SECONDS);
   for (const key in cur) cur[key] += (target[key] - cur[key]) * k;

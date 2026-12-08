@@ -64,3 +64,20 @@
   width: auto !important;
   margin: 0 auto;
 }
+
+/*
+  Caption band (SPEC.md). One spacing unit is one Display pixel at the preview's scale,
+  so Tailwind classes such as h-421 take the spec's pixel values and scale with the canvas.
+*/
+#caption {
+  --spacing: calc(100vh / 3840);
+  line-height: normal;
+}
+
+#caption-readings {
+  font-size: calc(var(--spacing) * 86);
+}
+
+#caption-credit {
+  font-size: calc(var(--spacing) * 66);
+}
