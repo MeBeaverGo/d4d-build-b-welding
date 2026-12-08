@@ -300,11 +300,12 @@ function setup() {
 }
 
 function draw() {
-  // Temperature and wind follow the weather (all their Mapping rows).
-  // Cloud and humidity stay on the Ideal day.
+  // Temperature, wind and humidity follow the weather (all their Mapping rows).
+  // Cloud stays on the Ideal day.
   const temperature = Weather.get('temperature_2m', IDEAL_DAY.t);
   const wind = Weather.get('wind_speed_10m', IDEAL_DAY.w);
-  const visuals = deriveVisuals({ ...IDEAL_DAY, t: temperature, w: wind });
+  const humidity = Weather.get('relative_humidity_2m', IDEAL_DAY.h);
+  const visuals = deriveVisuals({ ...IDEAL_DAY, t: temperature, w: wind, h: humidity });
 
   const dt = deltaTime / 1000;
   const still = reducedMotion.matches;
