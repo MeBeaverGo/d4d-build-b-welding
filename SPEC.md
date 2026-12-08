@@ -184,6 +184,10 @@ From the Figma Touchscreen v3 screens and components. The page is 1920 × 1080 (
 | Day chips | Seven, 190 × 112, about 16 gap, `--radius-lg`, the last 7 days ending with "Today". Weekday Barlow Medium 26, date Barlow SemiBold 32. Default: `--color-input`, weekday `--color-muted-foreground`, date `--color-foreground`. Selected: `--color-accent`, both `--color-accent-foreground` |
 | Showing | Top 272: "[Weekday], [Mon D] at [hour]", Barlow SemiBold 40, `--color-foreground` |
 | Hour slider | Top 352, full card width, same slider as Custom. Marks under it: 12 AM, 6 AM, Noon, 6 PM, 11 PM, numeric Medium 24, `--color-muted-foreground` |
+| Past data | Hourly temperature_2m, wind_speed_10m, cloud_cover and relative_humidity_2m for the last 7 days (6 past days plus today), fetched by the touchscreen page from Open-Meteo for the same place and units as weather.js (°F, mph), in Madison time (America/Chicago). Fetched when the page opens and again every hour |
+| Past offline | If Open-Meteo can't be reached, use the hours the Display saved (see "When live weather can't load"). A day with no saved hours is shown greyed out and can't be picked |
+| When opened | Today and the current hour are selected, but nothing changes on the Display until the visitor taps a day or moves the hour slider. Today's slider stops at the current hour |
+| What a choice does | Sets all four inputs to the recorded weather for that day and hour (Touchscreen, Past row) as one visitor change: the Display follows, the status line and 3:00 countdown start, and Back to live weather works |
 
 Known from the design: the Live card's dividers use `--color-secondary`, the same color as the card, so they don't show (kept as designed).
 
