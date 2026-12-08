@@ -302,11 +302,11 @@ function setup() {
 function draw() {
   const visuals = deriveVisuals(IDEAL_DAY);
 
-  // Mapping row: Temperature 30–70°F, heat-tint color. Only heatPos and tint follow the weather.
-  // Held at 70 above that, because 70–100°F is its own row; deriveVisuals() holds below 30.
-  const temperature = Math.min(Weather.get('temperature_2m', IDEAL_DAY.t), 70);
-  const { heatPos, tint } = deriveVisuals({ ...IDEAL_DAY, t: temperature });
-  Object.assign(visuals, { heatPos, tint });
+  // Mapping rows: Temperature 30–70°F and 70–100°F, heat-tint color.
+  // Only the color values follow the weather; deriveVisuals() holds below 30 and above 100.
+  const temperature = Weather.get('temperature_2m', IDEAL_DAY.t);
+  const { heatPos, tint, heatS, swirl } = deriveVisuals({ ...IDEAL_DAY, t: temperature });
+  Object.assign(visuals, { heatPos, tint, heatS, swirl });
 
   const dt = deltaTime / 1000;
   const still = reducedMotion.matches;
