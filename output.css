@@ -276,6 +276,9 @@
   .accent-foreground {
     accent-color: var(--color-foreground);
   }
+  .opacity-0 {
+    opacity: 0%;
+  }
   .shadow {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -295,7 +298,7 @@
   --spacing: calc(100vh / 3840);
   line-height: normal;
 }
-#caption-readings {
+#caption-readings, #caption-saved {
   font-size: calc(var(--spacing) * 86);
 }
 #caption-credit {

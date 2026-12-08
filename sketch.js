@@ -291,6 +291,116 @@ let travel = 0;
 let drift = 0;
 const cur = { ...IDEAL_DAY }; // the weather as drawn; eases toward the readings
 let captionReadings;
+let captionSaved;
+
+// ---------------------------------------------------------------------------
+// Saved weather (SPEC.md, "When live weather can't load")
+// ---------------------------------------------------------------------------
+
+const STORAGE_KEY = 'weld-saved-weather';
+const WEEK_HOURS = 168;
+const MIN_SAVED_HOURS = 24; // with fewer saved, the bundled week is used
+const HOUR_MS = 60 * 60 * 1000;
+const WEATHER_NAMES = {
+  t: 'temperature_2m',
+  w: 'wind_speed_10m',
+  c: 'cloud_cover',
+  h: 'relative_humidity_2m',
+};
+
+let savedReadings = []; // live readings saved on this computer: { time, t, w, c, h }, oldest first
+let bundled = []; // the week in data/weather-snapshot.json, same shape
+let savedLabelAnimations = [];
+let wasPlayingSaved = false;
+
+function loadHistory() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(stored)) savedReadings = stored;
+  } catch (error) {
+    console.warn('Saved weather could not be read.', error);
+  }
+}
+
+async function loadBundledWeek() {
+  try {
+    const response = await fetch('data/weather-snapshot.json');
+    if (!response.ok) throw new Error(`Snapshot answered ${response.status}`);
+    const data = await response.json();
+    bundled = data.time.map((time, i) => ({
+      time: new Date(time).getTime(),
+      ...Object.fromEntries(Object.entries(WEATHER_NAMES).map(([key, name]) => [key, data[name][i]])),
+    }));
+  } catch (error) {
+    console.warn('The bundled weather week could not be loaded.', error);
+  }
+}
+
+// Once an hour, while the Display shows live weather. Touchscreen settings are never saved.
+function saveLiveReading() {
+  if (Weather.mode !== 'live') return;
+  const time = Math.floor(Date.now() / HOUR_MS) * HOUR_MS;
+  if (savedReadings.length && savedReadings[savedReadings.length - 1].time >= time) return;
+  const reading = { time };
+  for (const [key, name] of Object.entries(WEATHER_NAMES)) {
+    reading[key] = Weather.get(name, null);
+    if (reading[key] === null) return;
+  }
+  savedReadings = [...savedReadings, reading].filter((saved) => saved.time > time - WEEK_HOURS * HOUR_MS);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedReadings));
+  } catch (error) {
+    console.warn('The weather reading could not be saved.', error);
+  }
+}
+
+function savedWeek() {
+  return savedReadings.length >= MIN_SAVED_HOURS ? savedReadings : bundled;
+}
+
+function hourOfWeek(time) {
+  const date = new Date(time);
+  return date.getDay() * 24 + date.getHours();
+}
+
+// The saved hour matching the current weekday and hour, or the nearest one to it.
+function savedHour(week) {
+  const now = hourOfWeek(Date.now());
+  const distance = (saved) => {
+    const apart = Math.abs(hourOfWeek(saved.time) - now);
+    return Math.min(apart, WEEK_HOURS - apart);
+  };
+  // Newest first, so a tie goes to the more recent reading.
+  return week.reduceRight((best, saved) => (!best || distance(saved) < distance(best) ? saved : best), null);
+}
+
+// "Oct 4–10", or "Sep 28–Oct 4" across two months.
+function dayRange(week) {
+  const first = new Date(week[0].time);
+  const last = new Date(week[week.length - 1].time);
+  const day = (date) => date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  if (first.toDateString() === last.toDateString()) return day(first);
+  const end = first.getMonth() === last.getMonth() ? last.getDate() : day(last);
+  return `${day(first)}–${end}`;
+}
+
+// The label takes the readings' place: 1 s in, 5 s shown, 1 s out. Then the readings fade back in.
+function showSavedLabel(week) {
+  captionSaved.textContent = `Saved weather · ${dayRange(week)}`;
+  savedLabelAnimations = [
+    captionSaved.animate(
+      [{ opacity: 0 }, { opacity: 1, offset: 1 / 7 }, { opacity: 1, offset: 6 / 7 }, { opacity: 0 }],
+      7000,
+    ),
+    captionReadings.animate([{ opacity: 0 }, { opacity: 0, offset: 7 / 8 }, { opacity: 1 }], 8000),
+  ];
+}
+
+// Ends the label early when the Display stops playing saved weather.
+function hideSavedLabel() {
+  savedLabelAnimations.forEach((animation) => animation.cancel());
+  savedLabelAnimations = [];
+}
 
 function setup() {
   createCanvas(DISPLAY_W, DISPLAY_H, WEBGL).parent('display');
@@ -301,6 +411,9 @@ function setup() {
   steelColors = Object.entries(STEEL_TOKENS).map(([uniform, name]) => [uniform, hexToLinear(token(name))]);
   reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   captionReadings = document.getElementById('caption-readings');
+  captionSaved = document.getElementById('caption-saved');
+  loadHistory();
+  loadBundledWeek();
 }
 
 // The caption band's readings line: the values driving the weld, rounded.
@@ -312,13 +425,20 @@ function showReadings({ t, w, c, h }) {
 function draw() {
   const dt = deltaTime / 1000;
 
-  // Live (or touchscreen) weather, with the Ideal day until the first reading arrives.
-  const target = {
-    t: Weather.get('temperature_2m', IDEAL_DAY.t),
-    w: Weather.get('wind_speed_10m', IDEAL_DAY.w),
-    c: Weather.get('cloud_cover', IDEAL_DAY.c),
-    h: Weather.get('relative_humidity_2m', IDEAL_DAY.h),
-  };
+  saveLiveReading();
+
+  // Saved weather stands in until live weather loads, and when it can't.
+  const week = savedWeek();
+  const saved = savedHour(week) || IDEAL_DAY; // Ideal day only until the bundled week has loaded
+  const playingSaved = (Weather.mode === 'loading' || Weather.mode === 'offline') && week.length > 0;
+  if (playingSaved && !wasPlayingSaved) showSavedLabel(week);
+  if (!playingSaved && wasPlayingSaved) hideSavedLabel();
+  wasPlayingSaved = playingSaved;
+
+  // Weather.get() gives touchscreen settings first, then live weather, then the saved hour.
+  const target = Object.fromEntries(
+    Object.entries(WEATHER_NAMES).map(([key, name]) => [key, Weather.get(name, saved[key])]),
+  );
   showReadings(target);
 
   // Mapping row: every change starts at once and settles within 2 seconds.

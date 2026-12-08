@@ -18,6 +18,8 @@
     <!-- Caption band (SPEC.md). In here, 1 spacing unit = 1 Display pixel. -->
     <div id="caption" class="absolute inset-x-0 bottom-0 h-421 bg-background/70 font-sans whitespace-nowrap">
       <p id="caption-readings" class="absolute top-79 left-105 font-medium text-display-caption"></p>
+      <!-- Takes the readings' place for a few seconds when saved weather starts. -->
+      <p id="caption-saved" class="absolute top-79 left-105 font-medium text-display-caption opacity-0" role="status"></p>
       <!-- Open-Meteo requires this credit wherever its data is displayed. -->
       <p id="caption-credit" class="absolute top-237 left-105 font-normal text-display-credit">
         <a href="https://open-meteo.com/">Weather data by Open-Meteo.com · CC BY 4.0</a>
