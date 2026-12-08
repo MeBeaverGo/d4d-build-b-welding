@@ -14,6 +14,7 @@ function token(name) {
 // Copied from reference/weld-shader-reference.js
 // ---------------------------------------------------------------------------
 
+const GLIDE_SECONDS = 2; // SPEC.md: every change starts at once and settles within 2 seconds
 const REDUCED_MOTION_TRAVEL_SPEED = 0.15;
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const lerp = (a, b, x) => a + (b - a) * x;
@@ -288,6 +289,7 @@ let steelColors;
 let reducedMotion;
 let travel = 0;
 let drift = 0;
+const cur = { ...IDEAL_DAY }; // the weather as drawn; eases toward the readings
 
 function setup() {
   createCanvas(DISPLAY_W, DISPLAY_H, WEBGL).parent('display');
@@ -300,15 +302,20 @@ function setup() {
 }
 
 function draw() {
+  const dt = deltaTime / 1000;
+
   // Live (or touchscreen) weather, with the Ideal day until the first reading arrives.
-  const visuals = deriveVisuals({
+  const target = {
     t: Weather.get('temperature_2m', IDEAL_DAY.t),
     w: Weather.get('wind_speed_10m', IDEAL_DAY.w),
     c: Weather.get('cloud_cover', IDEAL_DAY.c),
     h: Weather.get('relative_humidity_2m', IDEAL_DAY.h),
-  });
+  };
+  // Mapping row: every change starts at once and settles within 2 seconds.
+  const k = 1 - Math.exp((-dt * 4) / GLIDE_SECONDS);
+  for (const key in cur) cur[key] += (target[key] - cur[key]) * k;
+  const visuals = deriveVisuals(cur);
 
-  const dt = deltaTime / 1000;
   const still = reducedMotion.matches;
   travel = (travel + dt * visuals.travel * (still ? REDUCED_MOTION_TRAVEL_SPEED : 1)) % 1000;
   if (!still) drift = (drift + dt) % 100000;
