@@ -337,15 +337,19 @@ async function loadBundledWeek() {
 }
 
 // Once an hour, while the Display shows live weather. Touchscreen settings are never saved.
+// weather.js stays "live" and repeats its last reading when the network drops, so an hour
+// is also skipped while offline, or when all four values match the last saved hour.
 function saveLiveReading() {
-  if (Weather.mode !== 'live') return;
+  if (Weather.mode !== 'live' || !navigator.onLine) return;
   const time = Math.floor(Date.now() / HOUR_MS) * HOUR_MS;
-  if (savedReadings.length && savedReadings[savedReadings.length - 1].time >= time) return;
+  const last = savedReadings[savedReadings.length - 1];
+  if (last && last.time >= time) return;
   const reading = { time };
   for (const [key, name] of Object.entries(WEATHER_NAMES)) {
     reading[key] = Weather.get(name, null);
     if (reading[key] === null) return;
   }
+  if (last && Object.keys(WEATHER_NAMES).every((key) => reading[key] === last[key])) return;
   savedReadings = [...savedReadings, reading].filter((saved) => saved.time > time - WEEK_HOURS * HOUR_MS);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(savedReadings));
