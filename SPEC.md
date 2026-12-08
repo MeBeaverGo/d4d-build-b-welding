@@ -142,6 +142,12 @@ The display tokens, `--color-stainless-600`, and `--color-stainless-800` draw th
 
 Controls sit in the lower two-thirds of the screen. Touch targets are at least 64 px, with no hover states and no typing.
 
+### How touchscreen controls reach the Display
+
+Every control that changes the weather sends a weather override, the same message the Custom sliders send through touchscreen.js: Presets send all four values of the chosen preset, and Past sends all four recorded values for the chosen day and hour. The Display reads them with Weather.get(), like live weather.
+
+This is a deliberate choice instead of a separate `Channel.on("control", ...)` handler in sketch.js. Presets and Past are weather, not a separate visual setting, so sending them as weather means one path for every change: the Display eases to them the same way, the caption shows them, the status line and 3:00 countdown start, Back to live weather clears them, and the 3-minute return applies, all from the shared course files with no second set of rules in sketch.js. Preset cards still use `data-control="preset"` so touchscreen.js marks the pressed card.
+
 ### Touchscreen layout
 
 From the Figma Touchscreen v3 screens and components. The page is 1920 × 1080 (landscape). All sizes in px. Colors are app.css tokens. Type is `--font-sans` (Barlow) unless marked numeric (`--font-numeric`, Barlow Semi Condensed). Screen images: `design/touchscreen-*.png`.
