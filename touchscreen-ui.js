@@ -34,12 +34,24 @@
     });
   }
 
-  Channel.on("weather-state", (msg) => {
+  function showReadings(values) {
     readings.forEach((reading) => {
-      const value = msg.values[reading.dataset.reading];
+      const value = values[reading.dataset.reading];
       const known = value !== undefined && value !== null;
       reading.textContent = known ? `${Math.round(value)}${reading.dataset.suffix}` : "";
     });
+  }
+
+  // The Display says what it is using, saved weather included. That wins over
+  // weather-state, which carries only live and visitor values.
+  let heardDisplayWeather = false;
+  Channel.on("display-weather", (msg) => {
+    heardDisplayWeather = true;
+    showReadings(msg.values);
+  });
+
+  Channel.on("weather-state", (msg) => {
+    if (!heardDisplayWeather) showReadings(msg.values);
     lastUpdate.textContent = msg.updatedAt ? `Last update ${madisonTime(msg.updatedAt)}` : "";
 
     const visitor = msg.mode === "override";

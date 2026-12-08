@@ -402,6 +402,36 @@ function hideSavedLabel() {
   savedLabelAnimations = [];
 }
 
+// ---------------------------------------------------------------------------
+// The weather in use, shared with the touchscreen
+// ---------------------------------------------------------------------------
+
+// Weather.get() gives touchscreen settings first, then live weather, then the saved hour.
+// The Ideal day stands in only until the bundled week has loaded.
+function weatherInUse() {
+  const saved = savedHour(savedWeek()) || IDEAL_DAY;
+  return Object.fromEntries(
+    Object.entries(WEATHER_NAMES).map(([key, name]) => [key, Weather.get(name, saved[key])]),
+  );
+}
+
+let sentToTouchscreen = '';
+
+// Tells the touchscreen what the Display is using, by Open-Meteo name.
+function sendDisplayWeather(weather, always = false) {
+  const values = Object.fromEntries(Object.entries(WEATHER_NAMES).map(([key, name]) => [name, weather[key]]));
+  const text = JSON.stringify(values);
+  if (!always && text === sentToTouchscreen) return;
+  sentToTouchscreen = text;
+  Channel.send('display-weather', { values });
+}
+
+// Answer at once, even if the Display window is hidden and not drawing.
+// weather.js registered first, so it has already applied the change.
+for (const type of ['hello', 'weather-override', 'weather-live']) {
+  Channel.on(type, () => sendDisplayWeather(weatherInUse(), true));
+}
+
 function setup() {
   createCanvas(DISPLAY_W, DISPLAY_H, WEBGL).parent('display');
   pixelDensity(1); // keeps the canvas at true Display size on high-density laptop screens
@@ -429,17 +459,14 @@ function draw() {
 
   // Saved weather stands in until live weather loads, and when it can't.
   const week = savedWeek();
-  const saved = savedHour(week) || IDEAL_DAY; // Ideal day only until the bundled week has loaded
   const playingSaved = (Weather.mode === 'loading' || Weather.mode === 'offline') && week.length > 0;
   if (playingSaved && !wasPlayingSaved) showSavedLabel(week);
   if (!playingSaved && wasPlayingSaved) hideSavedLabel();
   wasPlayingSaved = playingSaved;
 
-  // Weather.get() gives touchscreen settings first, then live weather, then the saved hour.
-  const target = Object.fromEntries(
-    Object.entries(WEATHER_NAMES).map(([key, name]) => [key, Weather.get(name, saved[key])]),
-  );
+  const target = weatherInUse();
   showReadings(target);
+  sendDisplayWeather(target);
 
   // Mapping row: every change starts at once and settles within 2 seconds.
   const k = 1 - Math.exp((-dt * 4) / GLIDE_SECONDS);
