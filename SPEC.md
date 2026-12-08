@@ -109,4 +109,12 @@ The display tokens, `--color-stainless-600`, and `--color-stainless-800` draw th
 
 Controls sit in the lower two-thirds of the screen. Touch targets are at least 64 px, with no hover states and no typing.
 
-Reference frames and screen exports are in `design/`.
+Reference frames and screen exports are in `design/`, all exported from Figma.
+
+Reference frames (the 20 input studies, 2x):
+- Temperature: `study-temperature-30f.png`, `study-temperature-50f.png`, `study-temperature-70f-nicest-day.png`, `study-temperature-85f.png`, `study-temperature-100f.png`
+- Wind speed: `study-wind-0-5mph-nicest-day.png`, `study-wind-17-5mph.png`, `study-wind-30mph.png`, `study-wind-42-5mph.png`, `study-wind-55mph.png`
+- Cloud cover: `study-cloud-0pct.png`, `study-cloud-10pct-nicest-day.png`, `study-cloud-40pct.png`, `study-cloud-70pct.png`, `study-cloud-100pct.png`
+- Humidity: `study-humidity-0pct-nicest-day.png`, `study-humidity-25pct.png`, `study-humidity-50pct.png`, `study-humidity-75pct.png`, `study-humidity-100pct.png`
+
+Touchscreen screens (1x): `touchscreen-live.png`, `touchscreen-custom.png`, `touchscreen-past.png`, `touchscreen-presets.png`
