@@ -1,5 +1,5 @@
 // The touchscreen page's own behavior: tabs, readings, "Last update" time,
-// status dot color and preview scaling. touchscreen.js does the sending.
+// status dot color, slider display and preview scaling. touchscreen.js does the sending.
 
 (() => {
   const page = document.getElementById("touchscreen");
@@ -8,6 +8,8 @@
   const readings = document.querySelectorAll("[data-reading]");
   const lastUpdate = document.getElementById("last-update");
   const dot = document.getElementById("status-dot");
+  const backToLive = document.getElementById("back-to-live");
+  const sliders = document.querySelectorAll("input[data-variable]");
 
   // Preview only: fit the 1920 x 1080 page in the window, keeping its proportions.
   function fit() {
@@ -19,6 +21,7 @@
   function show(name) {
     tabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.tab === name)));
     screens.forEach((screen) => { screen.hidden = screen.dataset.screen !== name; });
+    backToLive.hidden = name === "live";
   }
   tabs.forEach((tab) => tab.addEventListener("click", () => show(tab.dataset.tab)));
   document.querySelectorAll("[data-open]").forEach((button) => {
@@ -42,16 +45,49 @@
     });
   }
 
+  // The value above a slider ("84°F", "18 mph", "10%") and the fill up to its thumb.
+  function drawSlider(input, value) {
+    const unit = input.dataset.unit === "mph" ? " mph" : input.dataset.unit;
+    document.querySelector(`output[for="${input.id}"]`).textContent = `${Math.round(value)}${unit}`;
+    const share = (input.value - input.min) / (input.max - input.min);
+    input.parentElement.querySelector("[data-fill]").style.width = `${share * 100}%`;
+  }
+
+  // Puts every slider on the weather in use, except one a visitor is holding.
+  let inUse = {};
+  function showSliders() {
+    sliders.forEach((input) => {
+      if (document.activeElement === input) return;
+      const value = inUse[input.dataset.variable] ?? input.value;
+      input.value = value;
+      drawSlider(input, value);
+    });
+  }
+
+  // touchscreen.js listens first, so these run after it has written its own output text.
+  sliders.forEach((input) => {
+    input.addEventListener("input", () => drawSlider(input, input.value));
+    // Let go of a slider after a touch, so it can follow the weather again.
+    input.addEventListener("pointerup", () => input.blur());
+    drawSlider(input, input.value);
+  });
+
   // The Display says what it is using, saved weather included. That wins over
   // weather-state, which carries only live and visitor values.
   let heardDisplayWeather = false;
   Channel.on("display-weather", (msg) => {
     heardDisplayWeather = true;
-    showReadings(msg.values);
+    inUse = msg.values;
+    showReadings(inUse);
+    showSliders();
   });
 
   Channel.on("weather-state", (msg) => {
-    if (!heardDisplayWeather) showReadings(msg.values);
+    if (!heardDisplayWeather) {
+      inUse = msg.values;
+      showReadings(inUse);
+    }
+    showSliders();
     lastUpdate.textContent = msg.updatedAt ? `Last update ${madisonTime(msg.updatedAt)}` : "";
 
     const visitor = msg.mode === "override";
