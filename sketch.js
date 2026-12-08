@@ -290,8 +290,8 @@ let travel = 0;
 let drift = 0;
 
 function setup() {
-  pixelDensity(1); // keeps the canvas at true Display size on high-density laptop screens
   createCanvas(DISPLAY_W, DISPLAY_H, WEBGL).parent('display');
+  pixelDensity(1); // keeps the canvas at true Display size on high-density laptop screens
   noStroke();
   weldShader = createShader(WELD_VERT, RENAME_TINT + WELD_FRAG);
   heatRamp = HEAT_RAMP_TOKENS.flatMap((name) => hexToLinear(token(name)));
@@ -308,7 +308,7 @@ function draw() {
   if (!still) drift = (drift + dt) % 100000;
 
   shader(weldShader);
-  weldShader.setUniform('uRes', [width, height]);
+  weldShader.setUniform('uRes', [width * pixelDensity(), height * pixelDensity()]);
   weldShader.setUniform('uTravel', travel);
   weldShader.setUniform('uDrift', drift);
   for (const [key, uniform] of Object.entries(UNIFORMS)) {
