@@ -308,6 +308,12 @@ function draw() {
   const { heatPos, tint, heatS, swirl, haloW, haloS } = deriveVisuals({ ...IDEAL_DAY, t: temperature });
   Object.assign(visuals, { heatPos, tint, heatS, swirl, haloW, haloS });
 
+  // Mapping row: Temperature 30–70°F, cold weld shape.
+  // Held at 70 above that, because the hot weld shape is its own row.
+  const { cold, beadW, domeH, toeExp, rough, beadSheen, toeDark } =
+    deriveVisuals({ ...IDEAL_DAY, t: Math.min(temperature, 70) });
+  Object.assign(visuals, { cold, beadW, domeH, toeExp, rough, beadSheen, toeDark });
+
   const dt = deltaTime / 1000;
   const still = reducedMotion.matches;
   travel = (travel + dt * visuals.travel * (still ? REDUCED_MOTION_TRAVEL_SPEED : 1)) % 1000;
