@@ -302,6 +302,12 @@ function setup() {
 function draw() {
   const visuals = deriveVisuals(IDEAL_DAY);
 
+  // Mapping row: Temperature 30–70°F, heat-tint color. Only heatPos and tint follow the weather.
+  // Held at 70 above that, because 70–100°F is its own row; deriveVisuals() holds below 30.
+  const temperature = Math.min(Weather.get('temperature_2m', IDEAL_DAY.t), 70);
+  const { heatPos, tint } = deriveVisuals({ ...IDEAL_DAY, t: temperature });
+  Object.assign(visuals, { heatPos, tint });
+
   const dt = deltaTime / 1000;
   const still = reducedMotion.matches;
   travel = (travel + dt * visuals.travel * (still ? REDUCED_MOTION_TRAVEL_SPEED : 1)) % 1000;
