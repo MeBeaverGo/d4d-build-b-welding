@@ -9,7 +9,52 @@
   so sketch.js can read them.
 */
 @theme static {
-  --color-display-bg: #111111;
+  /* display */
+  --color-display-ground: #5e5d5b;
+  --color-display-ground-sheen: #7c7b79;
+  --color-display-ink: #cecdca;
+  --color-display-accent: #f1cd9c;
+  --color-display-caption: #f0f0ed;
+  --color-display-credit: #e3e3e0;
+  --color-display-heat-1: #cecdca;
+  --color-display-heat-2: #c59f69;
+  --color-display-heat-3: #aa683b;
+  --color-display-heat-4: #b55d63;
+  --color-display-heat-5: #a0489f;
+  --color-display-heat-6: #315098;
+
+  /* program colors */
+  --color-stainless-300: #cecdca;
+  --color-stainless-600: #7c7b79;
+  --color-stainless-800: #41413f;
+  --color-heat-straw-500: #c59f69;
+  --color-heat-bronze-500: #c6865d;
+  --color-heat-violet-500: #bf6bbd;
+  --color-heat-blue-500: #7491d0;
+
+  /* touchscreen */
+  --color-background: #272625;
+  --color-foreground: #f0f0ed;
+  --color-card: #41413f;
+  --color-secondary: #41413f;
+  --color-input: #5e5d5b;
+  --color-muted-foreground: #e3e3e0;
+  --color-primary: #dcb783;
+  --color-primary-foreground: #272625;
+  --color-accent: #b4cbfc;
+  --color-accent-foreground: #272625;
+  --color-ring: #b4cbfc;
+
+  /* radius */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  /* type */
+  --font-sans: "Barlow", sans-serif;
+  --font-numeric: "Barlow Semi Condensed", sans-serif;
 }
 
 /* Preview only: scales the full-size Display to fit your browser window. */
