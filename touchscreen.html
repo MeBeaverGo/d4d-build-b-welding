@@ -31,14 +31,26 @@
       -->
       <div>
         <label for="wind">Wind speed</label>
-        <input type="range" id="wind" data-variable="wind_speed_10m" data-unit="mph" min="0" max="40" step="1" value="0">
+        <input type="range" id="wind" data-variable="wind_speed_10m" data-unit="mph" min="0" max="55" step="1" value="0">
         <output for="wind"></output>
       </div>
 
       <div>
         <label for="temperature">Temperature</label>
-        <input type="range" id="temperature" data-variable="temperature_2m" data-unit="°F" min="-10" max="95" step="1" value="40">
+        <input type="range" id="temperature" data-variable="temperature_2m" data-unit="°F" min="30" max="100" step="1" value="40">
         <output for="temperature"></output>
+      </div>
+
+      <div>
+        <label for="cloud">Cloud cover</label>
+        <input type="range" id="cloud" data-variable="cloud_cover" data-unit="%" min="0" max="100" step="1" value="10">
+        <output for="cloud"></output>
+      </div>
+
+      <div>
+        <label for="humidity">Humidity</label>
+        <input type="range" id="humidity" data-variable="relative_humidity_2m" data-unit="%" min="0" max="100" step="1" value="0">
+        <output for="humidity"></output>
       </div>
 
       <button type="button" id="back-to-live">Back to live weather</button>
