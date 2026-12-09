@@ -34,9 +34,113 @@
     screens.forEach((screen) => { screen.hidden = screen.dataset.screen !== name; });
     backToLive.hidden = name === "live";
   }
-  tabs.forEach((tab) => tab.addEventListener("click", () => show(tab.dataset.tab)));
+
+  // ---------------------------------------------------------------------------
+  // Tab bar (SPEC.md, "Tab bar behavior"): one pill that slides and drags
+  // ---------------------------------------------------------------------------
+
+  const SLIDE_MS = 250;
+  const DRAG_PX = 10; // less movement than this is a tap
+
+  const bar = document.getElementById("tab-bar");
+  const pill = document.getElementById("tab-pill");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let sliding = null; // the running slide animation
+  let drag = null; // the press on the pill: { id, startX, startPill, moved }
+  let justDragged = false;
+
+  // Positions are in the page's own 1920 px layout, whatever size the preview is.
+  const previewScale = () => bar.getBoundingClientRect().width / bar.offsetWidth;
+  const tabX = (i) => tabs[i].offsetLeft - tabs[0].offsetLeft;
+  const pillX = () => (pill.getBoundingClientRect().left - tabs[0].getBoundingClientRect().left) / previewScale();
+  const movePill = (x) => { pill.style.translate = `${x}px`; };
+
+  // The tab under the pill's center.
+  function tabUnder(x) {
+    return [...tabs.keys()].reduce((best, i) => (Math.abs(tabX(i) - x) < Math.abs(tabX(best) - x) ? i : best), 0);
+  }
+
+  // The label under the pill takes the selected style.
+  function light(x) {
+    const under = tabUnder(x);
+    tabs.forEach((tab, i) => tab.toggleAttribute("data-lit", i === under));
+  }
+
+  function stopSlide() {
+    if (!sliding) return;
+    const x = pillX();
+    sliding.cancel();
+    sliding = null;
+    movePill(x);
+  }
+
+  // Slides the pill to a tab, then opens that screen.
+  function goTo(name) {
+    stopSlide();
+    const from = pillX();
+    const to = tabX([...tabs].findIndex((tab) => tab.dataset.tab === name));
+    movePill(to);
+    if (reducedMotion.matches || Math.abs(to - from) < 1) {
+      light(to);
+      show(name);
+      return;
+    }
+    const animation = pill.animate([{ translate: `${from}px` }, { translate: `${to}px` }], { duration: SLIDE_MS, easing: "ease-out" });
+    sliding = animation;
+    const follow = () => {
+      if (sliding !== animation) return;
+      light(pillX());
+      requestAnimationFrame(follow);
+    };
+    follow();
+    animation.finished.then(() => {
+      if (sliding !== animation) return;
+      sliding = null;
+      light(to);
+      show(name);
+    }, () => {}); // cancelled by a newer move
+  }
+
+  bar.addEventListener("pointerdown", (event) => {
+    justDragged = false;
+    const box = pill.getBoundingClientRect();
+    if (drag || event.button !== 0 || event.clientX < box.left || event.clientX > box.right) return;
+    drag = { id: event.pointerId, startX: event.clientX, startPill: pillX(), moved: false };
+    // Captured by the pressed button, so a tap still reaches it as a click.
+    event.target.setPointerCapture(event.pointerId);
+  });
+
+  bar.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== drag?.id) return;
+    const distance = (event.clientX - drag.startX) / previewScale();
+    if (!drag.moved) {
+      if (Math.abs(distance) < DRAG_PX) return;
+      drag.moved = true;
+      stopSlide();
+    }
+    const x = Math.min(tabX(tabs.length - 1), Math.max(0, drag.startPill + distance));
+    movePill(x);
+    light(x);
+  });
+
+  function endDrag(event) {
+    if (event.pointerId !== drag?.id) return;
+    const { moved } = drag;
+    drag = null;
+    if (!moved) return; // a tap: the click handler takes it
+    justDragged = true;
+    goTo(tabs[tabUnder(pillX())].dataset.tab);
+  }
+  bar.addEventListener("pointerup", endDrag);
+  bar.addEventListener("pointercancel", endDrag);
+
+  tabs.forEach((tab) => tab.addEventListener("click", (event) => {
+    // The click that ends a drag is not a tap. Keyboard clicks have no detail.
+    if (justDragged && event.detail !== 0) return;
+    goTo(tab.dataset.tab);
+  }));
   document.querySelectorAll("[data-open]").forEach((button) => {
-    button.addEventListener("click", () => show(button.dataset.open));
+    button.addEventListener("click", () => goTo(button.dataset.open));
   });
 
   // Open-Meteo reports its time in GMT without saying so. Show it as Madison time.

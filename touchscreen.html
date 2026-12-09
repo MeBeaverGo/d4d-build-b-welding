@@ -45,12 +45,13 @@
       </div>
     </dl>
 
-    <!-- Tab bar -->
-    <nav aria-label="Screens" class="absolute inset-x-16 top-90 flex h-24 gap-2 rounded-xl bg-card p-2 text-px-30 font-medium">
-      <button type="button" data-tab="live" aria-pressed="true" class="h-20 flex-1 rounded-lg aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">Live</button>
-      <button type="button" data-tab="custom" aria-pressed="false" class="h-20 flex-1 rounded-lg aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">Custom</button>
-      <button type="button" data-tab="past" aria-pressed="false" class="h-20 flex-1 rounded-lg aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">Past</button>
-      <button type="button" data-tab="presets" aria-pressed="false" class="h-20 flex-1 rounded-lg aria-pressed:bg-primary aria-pressed:font-semibold aria-pressed:text-primary-foreground">Presets</button>
+    <!-- Tab bar. One gold pill moves behind the buttons; touchscreen-ui.js drives it. -->
+    <nav id="tab-bar" aria-label="Screens" class="absolute inset-x-16 top-90 flex h-24 touch-none gap-2 rounded-xl bg-card p-2 text-px-30 font-medium">
+      <span id="tab-pill" class="pointer-events-none absolute top-2 left-2 h-20 w-109.5 rounded-lg bg-primary" aria-hidden="true"></span>
+      <button type="button" data-tab="live" aria-pressed="true" data-lit class="relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Live</button>
+      <button type="button" data-tab="custom" aria-pressed="false" class="relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Custom</button>
+      <button type="button" data-tab="past" aria-pressed="false" class="relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Past</button>
+      <button type="button" data-tab="presets" aria-pressed="false" class="relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Presets</button>
     </nav>
 
     <!-- Content area: one screen at a time -->
