@@ -169,6 +169,15 @@ From the Figma Touchscreen v3 screens and components. The page is 1920 × 1080 (
 | Content area | Top 480, 560 tall. 24 gap between the main area and the right column |
 | Back to live weather | Custom, Past and Presets: right column, 260 × 560, `--color-accent`, `--radius-xl`, 24 side padding. Radio icon 48 (lucide "radio"), 20 gap, then "Back to live weather", Barlow SemiBold 34, `--color-accent-foreground`, centered |
 
+**Tab bar behavior**
+- The gold selected pill is one piece that moves between tabs instead of jumping.
+- Tap a tab: the pill slides to it over 250 ms (ease-out), and that screen opens when it arrives.
+- Drag: press anywhere on the pill and drag along the bar. The pill follows the finger, staying inside the bar. On release it snaps to the tab under its center, over 250 ms, and that screen opens. A tiny movement (under 10 px) counts as a tap.
+- While the pill passes over a tab, that tab's label switches to the selected style (`--color-primary-foreground`, SemiBold).
+- With reduced motion on, the pill moves without sliding (no animation), and dragging still works.
+- "Take the controls" also slides the pill to Custom.
+- The tabs stay real buttons with their labels, so screen readers and keys still work.
+
 **Live**
 | Part | Value |
 |---|---|
