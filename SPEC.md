@@ -127,18 +127,24 @@ The display tokens, `--color-stainless-600`, and `--color-stainless-800` draw th
 
 ## Touchscreen
 
-| Screen | Control | Mapping row it drives |
-|---|---|---|
-| Live | "Take the controls" button | Touchscreen row (switches to Custom) |
-| Custom | Temperature slider, 30 to 100°F | Temperature rows |
-| Custom | Wind speed slider, 0 to 55 mph | Wind speed rows |
-| Custom | Cloud cover slider, 0 to 100% | Cloud cover rows |
-| Custom | Humidity slider, 0 to 100% | Humidity row |
-| Past | Day buttons, the last 7 days ending today | Touchscreen, Past row |
-| Past | Hour slider, 12 AM to 11 PM (today stops at the current hour) | Touchscreen, Past row |
-| Presets | Hot, Windy, Overcast, and Humid cards | Touchscreen, Presets row |
-| Custom, Past, Presets | "Back to live weather" button | Touchscreen row (returns to live weather) |
-| All screens | Status line with a 3:00 countdown while a visitor has the controls | Touchscreen row |
+**How long an override lasts:** a visitor's weather stays on the Display for 3 minutes (180 seconds, `overrideMinutes: 3` in weather.js) after their last touch. Every new change restarts the count. Then the Display returns to live weather on its own. "Back to live weather" returns it at once.
+
+| Screen | Control | Message it sends | Mapping row it drives |
+|---|---|---|---|
+| All screens | Tab bar: Live, Custom, Past, Presets | None. Switches the screen on the touchscreen only | None |
+| Live | "Take the controls" button | None. Opens Custom | Touchscreen row (switches to Custom) |
+| Custom | Temperature slider, 30 to 100°F, step 1 | `weather-override` `{ values: { temperature_2m } }` on every move | Temperature rows |
+| Custom | Wind speed slider, 0 to 55 mph, step 1 | `weather-override` `{ values: { wind_speed_10m } }` | Wind speed rows |
+| Custom | Cloud cover slider, 0 to 100%, step 1 | `weather-override` `{ values: { cloud_cover } }` | Cloud cover rows |
+| Custom | Humidity slider, 0 to 100%, step 1 | `weather-override` `{ values: { relative_humidity_2m } }` | Humidity row |
+| Past | Day buttons, the last 7 days ending today | `weather-override` with all four values for that day at the selected hour | Touchscreen, Past row |
+| Past | Hour slider, 12 AM to 11 PM (today stops at the current hour) | `weather-override` with all four values for the selected day at that hour | Touchscreen, Past row |
+| Presets | Hot, Windy, Overcast, and Humid cards | `weather-override` with the preset's four values (Mapping table), and `control` `{ name: "preset", value: "hot" / "windy" / "overcast" / "humid" }` | Touchscreen, Presets row |
+| Custom, Past, Presets | "Back to live weather" button | `weather-live` | Touchscreen row (returns to live weather) |
+| All screens | Status line with a 3:00 countdown while a visitor has the controls | Sends `hello` when the page opens. Listens for `weather-state` `{ mode, values, overrideEndsAt, updatedAt }` from the Display | Touchscreen row |
+| All screens | Readings | Listens for `display-weather` `{ values }`, the four values the Display is using (live, visitor, or saved), sent by sketch.js on every change and in reply to `hello`, `weather-override` and `weather-live`. Falls back to `weather-state` values | None (shows the weather) |
+
+All messages travel on the shared channel in channel.js (`Channel.send` / `Channel.on`). The four value names are the Open-Meteo names from the Inputs section.
 
 Controls sit in the lower two-thirds of the screen. Touch targets are at least 64 px, with no hover states and no typing.
 
