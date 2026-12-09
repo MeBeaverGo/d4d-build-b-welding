@@ -156,3 +156,21 @@
 @utility swatch-humid {
   background-image: linear-gradient(to right, var(--color-stainless-300), var(--color-heat-straw-500), var(--color-heat-bronze-500));
 }
+
+/*
+  Kiosk behavior (SPEC.md), on the touchscreen's <html> only: no zoom, long-press menu,
+  text selection, image dragging, scroll bounce or visible cursor.
+*/
+@utility kiosk {
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: none;
+
+  & * {
+    cursor: none;
+    -webkit-user-drag: none;
+  }
+}

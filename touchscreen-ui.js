@@ -202,6 +202,17 @@
   // Also when nothing had been changed, so the Display reports no change.
   backToLive.addEventListener("click", returnToLive);
 
+  // ---------------------------------------------------------------------------
+  // Kiosk behavior (SPEC.md). The rest is the "kiosk" rule in app.css.
+  // ---------------------------------------------------------------------------
+
+  const block = (event) => event.preventDefault();
+  document.addEventListener("contextmenu", block); // long press and right click
+  document.addEventListener("dragstart", block); // images and links
+  document.addEventListener("gesturestart", block); // pinch in Safari
+  // Pinch on a trackpad arrives as a wheel with Ctrl held.
+  document.addEventListener("wheel", (event) => { if (event.ctrlKey) event.preventDefault(); }, { passive: false });
+
   // The value above a slider ("84°F", "18 mph", "10%") and the fill up to its thumb.
   function drawSlider(input, value) {
     const unit = input.dataset.unit === "mph" ? " mph" : input.dataset.unit;
