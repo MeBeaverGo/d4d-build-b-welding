@@ -178,6 +178,22 @@ From the Figma Touchscreen v3 screens and components. The page is 1920 × 1080 (
 - "Take the controls" also slides the pill to Custom.
 - The tabs stay real buttons with their labels, so screen readers and keys still work.
 
+**Returning to Live**
+- When the Display goes back to live weather, the touchscreen goes back to the Live tab, with the pill sliding home. This happens when a visitor taps "Back to live weather" and when the 3-minute override ends.
+- If a visitor only browses tabs without changing the weather, the touchscreen also goes back to Live 3 minutes after the last touch. Every touch restarts the count.
+- It never moves while a finger is on the screen.
+
+**Kiosk behavior**
+- No zooming (pinch or double-tap), no long-press menu, no text selection, no dragging of images, no scroll bounce, and no visible cursor.
+- Sliders and the tab bar pill still drag normally.
+
+**Pressed feedback**
+- Every button (tabs, Take the controls, Back to live weather, preset cards, day chips) shows a pressed look while it's being touched: 90% brightness and 98% size, easing in and out over 100 ms.
+- With reduced motion on: the brightness change only, with no size change.
+
+**Screen readers**
+- Each slider announces its value with its unit in words: "84 degrees Fahrenheit", "12 miles per hour", "40 percent cloud cover", "40 percent humidity". The Past hour slider announces the hour, for example "2 PM".
+
 **Live**
 | Part | Value |
 |---|---|
