@@ -184,7 +184,7 @@ From the Figma Touchscreen v3 screens and components. The page is 1920 × 1080 (
 - It never moves while a finger is on the screen.
 
 **Kiosk behavior**
-- No zooming (pinch or double-tap), no long-press menu, no text selection, no dragging of images, no scroll bounce, and no visible cursor.
+- No zooming (pinch or double-tap), no long-press menu, no text selection, no dragging of images, and no scroll bounce. The cursor stays visible, so the page can be tested with a mouse.
 - Sliders and the tab bar pill still drag normally.
 
 **Pressed feedback**
