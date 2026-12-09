@@ -47,11 +47,11 @@
 
     <!-- Tab bar. One gold pill moves behind the buttons; touchscreen-ui.js drives it. -->
     <nav id="tab-bar" aria-label="Screens" class="absolute inset-x-16 top-90 flex h-24 touch-none gap-2 rounded-xl bg-card p-2 text-px-30 font-medium">
-      <span id="tab-pill" class="pointer-events-none absolute top-2 left-2 h-20 w-109.5 rounded-lg bg-primary" aria-hidden="true"></span>
-      <button type="button" data-tab="live" aria-pressed="true" data-lit class="relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Live</button>
-      <button type="button" data-tab="custom" aria-pressed="false" class="relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Custom</button>
-      <button type="button" data-tab="past" aria-pressed="false" class="relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Past</button>
-      <button type="button" data-tab="presets" aria-pressed="false" class="relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Presets</button>
+      <span id="tab-pill" class="pressable pointer-events-none absolute top-2 left-2 h-20 w-109.5 rounded-lg bg-primary" aria-hidden="true"></span>
+      <button type="button" data-tab="live" aria-pressed="true" data-lit class="pressable relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Live</button>
+      <button type="button" data-tab="custom" aria-pressed="false" class="pressable relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Custom</button>
+      <button type="button" data-tab="past" aria-pressed="false" class="pressable relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Past</button>
+      <button type="button" data-tab="presets" aria-pressed="false" class="pressable relative h-20 flex-1 rounded-lg data-lit:font-semibold data-lit:text-primary-foreground">Presets</button>
     </nav>
 
     <!-- Content area: one screen at a time -->
@@ -71,7 +71,7 @@
         </ul>
       </div>
 
-      <button type="button" data-open="custom" class="w-105 rounded-xl bg-primary text-px-44 font-semibold text-primary-foreground">Take the controls</button>
+      <button type="button" data-open="custom" class="pressable w-105 rounded-xl bg-primary text-px-44 font-semibold text-primary-foreground">Take the controls</button>
     </section>
 
     <!--
@@ -123,31 +123,31 @@
     <!-- touchscreen-ui.js fills the days and the heading. -->
     <section data-screen="past" aria-label="Past" class="absolute top-120 left-16 h-140 w-377 rounded-xl bg-card" hidden>
       <div class="absolute inset-x-10 top-10 flex justify-between">
-          <button type="button" data-day aria-pressed="false" class="group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
+          <button type="button" data-day aria-pressed="false" class="pressable group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
             <span class="text-px-26 font-medium text-muted-foreground group-aria-pressed:text-accent-foreground"></span>
             <span class="text-px-32 font-semibold"></span>
           </button>
-          <button type="button" data-day aria-pressed="false" class="group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
+          <button type="button" data-day aria-pressed="false" class="pressable group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
             <span class="text-px-26 font-medium text-muted-foreground group-aria-pressed:text-accent-foreground"></span>
             <span class="text-px-32 font-semibold"></span>
           </button>
-          <button type="button" data-day aria-pressed="false" class="group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
+          <button type="button" data-day aria-pressed="false" class="pressable group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
             <span class="text-px-26 font-medium text-muted-foreground group-aria-pressed:text-accent-foreground"></span>
             <span class="text-px-32 font-semibold"></span>
           </button>
-          <button type="button" data-day aria-pressed="false" class="group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
+          <button type="button" data-day aria-pressed="false" class="pressable group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
             <span class="text-px-26 font-medium text-muted-foreground group-aria-pressed:text-accent-foreground"></span>
             <span class="text-px-32 font-semibold"></span>
           </button>
-          <button type="button" data-day aria-pressed="false" class="group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
+          <button type="button" data-day aria-pressed="false" class="pressable group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
             <span class="text-px-26 font-medium text-muted-foreground group-aria-pressed:text-accent-foreground"></span>
             <span class="text-px-32 font-semibold"></span>
           </button>
-          <button type="button" data-day aria-pressed="false" class="group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
+          <button type="button" data-day aria-pressed="false" class="pressable group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
             <span class="text-px-26 font-medium text-muted-foreground group-aria-pressed:text-accent-foreground"></span>
             <span class="text-px-32 font-semibold"></span>
           </button>
-          <button type="button" data-day aria-pressed="false" class="group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
+          <button type="button" data-day aria-pressed="false" class="pressable group flex h-28 w-47.5 flex-col items-center justify-center rounded-lg bg-input aria-pressed:bg-accent aria-pressed:text-accent-foreground disabled:opacity-50">
             <span class="text-px-26 font-medium text-muted-foreground group-aria-pressed:text-accent-foreground"></span>
             <span class="text-px-32 font-semibold"></span>
           </button>
@@ -171,7 +171,7 @@
 
     <!-- Values from the "Touchscreen, Presets" row of the mapping table. -->
     <section data-screen="presets" aria-label="Presets" class="absolute top-120 left-16 flex h-140 w-377 gap-5" hidden>
-      <button type="button" data-control="preset" data-value="hot" aria-pressed="false" class="group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+      <button type="button" data-control="preset" data-value="hot" aria-pressed="false" class="pressable group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
         <span class="absolute top-8 left-8 text-px-40 font-semibold">Hot</span>
         <span class="absolute top-49 left-8 block">
           <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">92°F</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Temperature</span></span>
@@ -182,7 +182,7 @@
         <span class="swatch-hot absolute inset-x-8 bottom-8 h-14 rounded-md" aria-hidden="true"></span>
       </button>
 
-      <button type="button" data-control="preset" data-value="windy" aria-pressed="false" class="group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+      <button type="button" data-control="preset" data-value="windy" aria-pressed="false" class="pressable group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
         <span class="absolute top-8 left-8 text-px-40 font-semibold">Windy</span>
         <span class="absolute top-49 left-8 block">
           <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">58°F</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Temperature</span></span>
@@ -193,7 +193,7 @@
         <span class="swatch-windy absolute inset-x-8 bottom-8 h-14 rounded-md" aria-hidden="true"></span>
       </button>
 
-      <button type="button" data-control="preset" data-value="overcast" aria-pressed="false" class="group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+      <button type="button" data-control="preset" data-value="overcast" aria-pressed="false" class="pressable group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
         <span class="absolute top-8 left-8 text-px-40 font-semibold">Overcast</span>
         <span class="absolute top-49 left-8 block">
           <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">38°F</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Temperature</span></span>
@@ -204,7 +204,7 @@
         <span class="swatch-overcast absolute inset-x-8 bottom-8 h-14 rounded-md" aria-hidden="true"></span>
       </button>
 
-      <button type="button" data-control="preset" data-value="humid" aria-pressed="false" class="group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+      <button type="button" data-control="preset" data-value="humid" aria-pressed="false" class="pressable group relative h-140 w-90.5 rounded-xl bg-card text-left aria-pressed:bg-primary aria-pressed:text-primary-foreground">
         <span class="absolute top-8 left-8 text-px-40 font-semibold">Humid</span>
         <span class="absolute top-49 left-8 block">
           <span class="flex h-13 items-baseline gap-3"><span class="font-numeric text-px-34 leading-none font-semibold">72°F</span> <span class="text-px-24 font-medium text-muted-foreground group-aria-pressed:text-primary-foreground">Temperature</span></span>
@@ -217,7 +217,7 @@
     </section>
 
     <!-- Right column on Custom, Past and Presets. Icon: lucide "radio" (ISC License). -->
-    <button type="button" id="back-to-live" class="absolute top-120 right-16 flex h-140 w-65 flex-col items-center justify-center gap-5 rounded-xl bg-accent px-6 text-center text-px-34 font-semibold text-accent-foreground" hidden>
+    <button type="button" id="back-to-live" class="pressable absolute top-120 right-16 flex h-140 w-65 flex-col items-center justify-center gap-5 rounded-xl bg-accent px-6 text-center text-px-34 font-semibold text-accent-foreground" hidden>
       <svg class="size-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
         <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />

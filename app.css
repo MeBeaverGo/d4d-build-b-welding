@@ -174,3 +174,27 @@
     -webkit-user-drag: none;
   }
 }
+
+/*
+  Pressed feedback (SPEC.md): 90% brightness and 98% size while touched, eased over 100 ms.
+  With reduced motion, brightness only. data-pressed is for the tab pill, which sits
+  behind its button and so is never "active" itself.
+*/
+@utility pressable {
+  transition:
+    filter 100ms ease-in-out,
+    scale 100ms ease-in-out;
+
+  &:active:not(:disabled),
+  &[data-pressed] {
+    filter: brightness(90%);
+    scale: 0.98;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:disabled),
+    &[data-pressed] {
+      scale: none;
+    }
+  }
+}

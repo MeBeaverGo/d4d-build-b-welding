@@ -106,6 +106,7 @@
     const box = pill.getBoundingClientRect();
     if (drag || event.button !== 0 || event.clientX < box.left || event.clientX > box.right) return;
     drag = { id: event.pointerId, startX: event.clientX, startPill: pillX(), moved: false };
+    pill.setAttribute("data-pressed", "");
     // Captured by the pressed button, so a tap still reaches it as a click.
     event.target.setPointerCapture(event.pointerId);
   });
@@ -127,6 +128,7 @@
     if (event.pointerId !== drag?.id) return;
     const { moved } = drag;
     drag = null;
+    pill.removeAttribute("data-pressed");
     if (!moved) return; // a tap: the click handler takes it
     justDragged = true;
     goTo(tabs[tabUnder(pillX())].dataset.tab);
@@ -205,6 +207,9 @@
   // ---------------------------------------------------------------------------
   // Kiosk behavior (SPEC.md). The rest is the "kiosk" rule in app.css.
   // ---------------------------------------------------------------------------
+
+  // Safari shows the pressed look on touch only when something listens for touches.
+  document.addEventListener("touchstart", () => {}, { passive: true });
 
   const block = (event) => event.preventDefault();
   document.addEventListener("contextmenu", block); // long press and right click
