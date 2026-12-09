@@ -218,10 +218,20 @@
   // Pinch on a trackpad arrives as a wheel with Ctrl held.
   document.addEventListener("wheel", (event) => { if (event.ctrlKey) event.preventDefault(); }, { passive: false });
 
-  // The value above a slider ("84°F", "18 mph", "10%") and the fill up to its thumb.
+  // What a screen reader says after the number (SPEC.md, "Screen readers").
+  const SPOKEN = {
+    temperature_2m: "degrees Fahrenheit",
+    wind_speed_10m: "miles per hour",
+    cloud_cover: "percent cloud cover",
+    relative_humidity_2m: "percent humidity",
+  };
+
+  // The value above a slider ("84°F", "18 mph", "10%"), the same value in words,
+  // and the fill up to its thumb.
   function drawSlider(input, value) {
     const unit = input.dataset.unit === "mph" ? " mph" : input.dataset.unit;
     document.querySelector(`output[for="${input.id}"]`).textContent = `${Math.round(value)}${unit}`;
+    input.setAttribute("aria-valuetext", `${Math.round(value)} ${SPOKEN[input.dataset.variable]}`);
     const share = (input.value - input.min) / (input.max - input.min);
     input.parentElement.querySelector("[data-fill]").style.width = `${share * 100}%`;
   }
@@ -391,7 +401,7 @@
     showing.textContent = available
       ? `${dateText(chosenDate, { weekday: "long" })}, ${dateText(chosenDate, { month: "short", day: "numeric" })} at ${hourText(chosenHour)}`
       : "";
-    hourSlider.setAttribute("aria-valuetext", showing.textContent);
+    hourSlider.setAttribute("aria-valuetext", hourText(chosenHour));
   }
 
   // Opening the tab selects today and the current hour, and sends nothing.
