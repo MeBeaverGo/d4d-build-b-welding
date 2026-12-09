@@ -160,6 +160,48 @@
     });
   }
 
+  // ---------------------------------------------------------------------------
+  // Returning to Live (SPEC.md): when the visitor's turn ends, or they walk away
+  // ---------------------------------------------------------------------------
+
+  const IDLE_MS = 3 * 60 * 1000; // after the last touch, if the weather wasn't changed
+  const fingers = new Set(); // pointers now on the screen
+  let idleTimer = null;
+  let waitingToReturn = false;
+  let displayMode = null;
+
+  // Never moves while a finger is on the screen: it waits for the lift.
+  function returnToLive() {
+    waitingToReturn = fingers.size > 0;
+    if (waitingToReturn) return;
+    if (!sliding && tabs[0].getAttribute("aria-pressed") === "true") return;
+    goTo("live");
+  }
+
+  function restartIdleCount() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      if (displayMode !== "override") returnToLive(); // an override ends on its own count
+    }, IDLE_MS);
+  }
+
+  // Capture phase: these run before the buttons' own handlers, so a visitor's tap still wins.
+  window.addEventListener("pointerdown", (event) => {
+    fingers.add(event.pointerId);
+    clearTimeout(idleTimer);
+  }, true);
+  function lift(event) {
+    if (!fingers.delete(event.pointerId) || fingers.size) return;
+    restartIdleCount();
+    if (waitingToReturn) returnToLive();
+  }
+  window.addEventListener("pointerup", lift, true);
+  window.addEventListener("pointercancel", lift, true);
+  window.addEventListener("keydown", restartIdleCount, true);
+
+  // Also when nothing had been changed, so the Display reports no change.
+  backToLive.addEventListener("click", returnToLive);
+
   // The value above a slider ("84°F", "18 mph", "10%") and the fill up to its thumb.
   function drawSlider(input, value) {
     const unit = input.dataset.unit === "mph" ? " mph" : input.dataset.unit;
@@ -385,6 +427,10 @@
     lastUpdate.textContent = msg.updatedAt ? `Last update ${madisonTime(msg.updatedAt)}` : "";
 
     const visitor = msg.mode === "override";
+    // "Back to live weather" or the 3-minute timeout. Offline, the Display reports "offline".
+    if (displayMode === "override" && !visitor) returnToLive();
+    if (visitor) waitingToReturn = false;
+    displayMode = msg.mode;
     if (!visitor) clearPreset(); // the Display is back on its own weather
     dot.classList.toggle("bg-primary", visitor);
     dot.classList.toggle("bg-accent", !visitor);
